@@ -51,12 +51,16 @@ const dom = {
     btnBackToMenu: document.getElementById("btn-back-to-menu"),
     userLevelSelector: document.getElementById("user-level-selector"),
 
+    podiumDesk: document.getElementById("podium-desk"),
     scoreDisplay: document.getElementById("score-display"),
     moderatorText: document.getElementById("moderator-text"),
     speechBubble: document.getElementById("speech-bubble"),
     moderatorImg: document.getElementById("moderator-img"),
     moderatorAvatarBox: document.getElementById("moderator-avatar-box") || document.querySelector(".moderator-avatar"),
     moderatorHoverBadge: document.getElementById("moderator-hover-badge"),
+    guideModeratorBox: document.getElementById("guide-moderator-box"),
+    guideModeratorBubble: document.getElementById("guide-moderator-bubble"),
+    guideModeratorAvatar: document.getElementById("guide-moderator-avatar"),
 
     // Sandbox UI
     sandboxAppBadge: document.getElementById("sandbox-app-badge"),
@@ -72,6 +76,24 @@ const dom = {
     btnAbortSandbox: document.getElementById("btn-abort-sandbox"),
     sandboxToast: document.getElementById("sandbox-toast"),
 
+    // Zadání úkolu před startem časovače
+    modalMissionBrief: document.getElementById("modal-mission-brief"),
+    briefAppBadge: document.getElementById("brief-app-badge"),
+    briefPoints: document.getElementById("brief-points"),
+    briefTopic: document.getElementById("brief-topic"),
+    briefTaskDesc: document.getElementById("brief-task-desc"),
+    briefTimeLimit: document.getElementById("brief-time-limit"),
+    briefLives: document.getElementById("brief-lives"),
+    btnStartMission: document.getElementById("btn-start-mission"),
+
+    // Průvodce funkcí (překryvné okno)
+    modalMissionGuide: document.getElementById("modal-mission-guide"),
+    guideModalAppBadge: document.getElementById("guide-modal-app-badge"),
+    guideModalDiffBadge: document.getElementById("guide-modal-diff-badge"),
+    guideModalTitle: document.getElementById("guide-modal-title"),
+    guideModalBody: document.getElementById("guide-modal-body"),
+    btnCloseGuideModal: document.getElementById("btn-close-guide-modal"),
+
     // Vyhodnocení Modal
     modalEvaluation: document.getElementById("modal-evaluation"),
     finalScoreValue: document.getElementById("final-score-value"),
@@ -83,6 +105,8 @@ const dom = {
 
 const COPILOT_AGENT_URL = "https://m365.cloud.microsoft/chat/?titleId=T_b041f691-d215-6f56-804c-cbe3b8d78c33&source=embedded-builder";
 const COPILOT_AGENT_TEXT = "Ještě mě nemáš jako Copilot agenta? Tak na mě klikni!";
+const GUIDE_MODERATOR_DEFAULT_TEXT = "Proč tuto funkci umět?";
+const GUIDE_MODERATOR_HOVER_TEXT = "Klikni na mě a já ti řeknu proč";
 let menuHoverPrevText = null;
 
 function isMainMenuVisible() {
@@ -151,6 +175,15 @@ document.addEventListener("DOMContentLoaded", () => {
         setModeratorAvatar("norm");
     });
 
+    if (dom.btnStartMission) {
+        dom.btnStartMission.addEventListener("click", () => {
+            if (dom.modalMissionBrief) dom.modalMissionBrief.classList.add("hidden");
+            if (appState.activeMission && !appState.isFreeTraining) {
+                startSandboxTimer();
+            }
+        });
+    }
+
     // 4. Hover události na postavě moderátora pro zobrazení návodu ve Volném tréninku
     if (dom.moderatorAvatarBox) {
         dom.moderatorAvatarBox.addEventListener("mouseenter", () => {
@@ -185,6 +218,56 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
+
+    // 5. Druhý moderátor (průvodce významem funkce) ve Volném tréninku a Režimu učení
+    if (dom.guideModeratorBox) {
+        const showGuideHover = () => {
+            dom.guideModeratorBox.classList.add("is-hovered");
+            if (dom.guideModeratorBubble) {
+                dom.guideModeratorBubble.textContent = GUIDE_MODERATOR_HOVER_TEXT;
+            }
+        };
+        const resetGuideHover = () => {
+            dom.guideModeratorBox.classList.remove("is-hovered");
+            if (dom.guideModeratorBubble) {
+                dom.guideModeratorBubble.textContent = GUIDE_MODERATOR_DEFAULT_TEXT;
+            }
+        };
+        const openGuidePage = () => {
+            if (!appState.activeMission) return;
+            openMissionGuideModal(appState.activeMission);
+        };
+
+        dom.guideModeratorBox.addEventListener("mouseenter", showGuideHover);
+        dom.guideModeratorBox.addEventListener("focusin", showGuideHover);
+        dom.guideModeratorBox.addEventListener("mouseleave", resetGuideHover);
+        dom.guideModeratorBox.addEventListener("focusout", resetGuideHover);
+        dom.guideModeratorBox.addEventListener("click", openGuidePage);
+        dom.guideModeratorBox.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                openGuidePage();
+            }
+        });
+    }
+
+    if (dom.btnCloseGuideModal) {
+        dom.btnCloseGuideModal.addEventListener("click", closeMissionGuideModal);
+    }
+
+    if (dom.modalMissionGuide) {
+        dom.modalMissionGuide.addEventListener("click", (e) => {
+            if (e.target === dom.modalMissionGuide) {
+                closeMissionGuideModal();
+            }
+        });
+    }
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && dom.modalMissionGuide && !dom.modalMissionGuide.classList.contains("hidden")) {
+            closeMissionGuideModal();
+        }
+    });
 
     setModeratorQuote("menu");
     setModeratorAvatar("norm");
@@ -231,12 +314,157 @@ function setModeratorAvatar(type, durationMs = 0) {
  * Návrat do menu zruší časovače aktivní hry.
  */
 function showScreen(screenName) {
-    if (screenName === "menu") appState.activeGame?.cancel?.();
+    if (screenName === "menu") {
+        appState.activeGame?.cancel?.();
+        dom.modalMissionBrief?.classList.add("hidden");
+        closeMissionGuideModal();
+    }
     document.querySelectorAll(".screen").forEach(s => {
         s.classList.toggle("hidden", s.id !== `screen-${screenName}`);
     });
     dom.btnBackToMenu.classList.toggle("hidden", screenName === "menu");
     dom.speechBubble?.classList.remove("hint-active");
+    updateGuideModeratorVisibility();
+}
+
+function escapeGuideHtml(value) {
+    return String(value ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[ch]));
+}
+
+function safeGuideUrl(url) {
+    const raw = String(url ?? "").trim();
+    return /^https?:\/\//i.test(raw) ? raw : "#";
+}
+
+function openMissionGuideModal(mission) {
+    if (!mission || !dom.modalMissionGuide || !dom.guideModalBody) return;
+
+    const guides = window.MISSION_GUIDES || {};
+    const guide = guides[mission.id] || null;
+    const category = GAME_DATA.categories.find(c => c.id === mission.categoryId);
+    const diffInfo = GAME_DATA.config.difficulties[mission.difficulty];
+    const appLabel = category ? category.name : mission.appModule.toUpperCase();
+
+    if (dom.guideModalAppBadge) dom.guideModalAppBadge.textContent = appLabel;
+    if (dom.guideModalDiffBadge) {
+        dom.guideModalDiffBadge.textContent = diffInfo ? `${mission.difficulty} – ${diffInfo.name}` : `${mission.difficulty}`;
+        dom.guideModalDiffBadge.classList.toggle("hidden", !diffInfo);
+    }
+    if (dom.guideModalTitle) {
+        dom.guideModalTitle.textContent = (guide && guide.title) ? guide.title : mission.topic;
+    }
+
+    const renderParagraphs = (desc) => {
+        const parts = Array.isArray(desc) ? desc : String(desc ?? "").split(/\n+/);
+        return parts.map(p => p.trim()).filter(Boolean).map(p => `<p>${escapeGuideHtml(p)}</p>`).join("");
+    };
+
+    const renderLinks = (items, icon, actionLabel) => `
+        <div class="guide-links-grid">
+            ${items.map(item => `
+                <a class="guide-resource-link" href="${escapeGuideHtml(safeGuideUrl(item.url))}" target="_blank" rel="noopener noreferrer">
+                    <span>${icon} ${escapeGuideHtml(item.title || item.url)}</span>
+                    <small>${escapeGuideHtml(actionLabel)} ↗</small>
+                </a>
+            `).join("")}
+        </div>
+    `;
+
+    const sections = [];
+    if (guide) {
+        if (guide.description) {
+            sections.push(`
+                <section class="guide-section">
+                    <h3>ℹ️ Co tato funkce dělá</h3>
+                    ${renderParagraphs(guide.description)}
+                </section>
+            `);
+        }
+
+        if (Array.isArray(guide.benefits) && guide.benefits.length > 0) {
+            sections.push(`
+                <section class="guide-section">
+                    <h3>⭐ Proč je dobré tuto funkci umět</h3>
+                    <ul class="guide-benefits-list">
+                        ${guide.benefits.map(b => `<li>${escapeGuideHtml(b)}</li>`).join("")}
+                    </ul>
+                </section>
+            `);
+        }
+
+        if (Array.isArray(guide.videos) && guide.videos.length > 0) {
+            sections.push(`
+                <section class="guide-section">
+                    <h3>🎬 Odkazy na videa</h3>
+                    ${renderLinks(guide.videos, "▶️", "Otevřít video")}
+                </section>
+            `);
+        } else {
+            sections.push(`
+                <section class="guide-section">
+                    <h3>🎬 Odkazy na videa</h3>
+                    <p class="guide-muted-note">K tomuto tématu zatím není připojené žádné video. Odkaz lze kdykoli doplnit do souboru <code>mission-guides-data.js</code>.</p>
+                </section>
+            `);
+        }
+
+        if (Array.isArray(guide.links) && guide.links.length > 0) {
+            sections.push(`
+                <section class="guide-section">
+                    <h3>🔗 Užitečné odkazy</h3>
+                    ${renderLinks(guide.links, "📖", "Otevřít odkaz")}
+                </section>
+            `);
+        }
+    } else {
+        sections.push(`
+            <section class="guide-section">
+                <h3>ℹ️ Základní informace k tématu</h3>
+                <div class="guide-note-box">
+                    Podrobný text „Proč je dobré tuto funkci umět“ pro úkol <code>${escapeGuideHtml(mission.id)}</code> zatím nebyl vyplněn.
+                    Snadno ho doplníš přidáním klíče <code>${escapeGuideHtml(mission.id)}</code> do souboru <code>mission-guides-data.js</code>.
+                </div>
+            </section>
+        `);
+        if (mission.hint) {
+            sections.push(`
+                <section class="guide-section">
+                    <h3>💡 Jak na to</h3>
+                    <p>${escapeGuideHtml(mission.hint)}</p>
+                </section>
+            `);
+        }
+    }
+
+    dom.guideModalBody.innerHTML = sections.join("");
+    dom.modalMissionGuide.classList.remove("hidden");
+    dom.btnCloseGuideModal?.focus();
+}
+
+function closeMissionGuideModal() {
+    dom.modalMissionGuide?.classList.add("hidden");
+}
+
+function updateGuideModeratorVisibility() {
+    if (!dom.guideModeratorBox) return;
+    const shouldShow = appState.isFreeTraining
+        && dom.screenSandbox
+        && !dom.screenSandbox.classList.contains("hidden")
+        && !!appState.activeMission;
+    dom.guideModeratorBox.classList.toggle("hidden", !shouldShow);
+    dom.podiumDesk?.classList.toggle("hidden", shouldShow);
+    if (!shouldShow) {
+        dom.guideModeratorBox.classList.remove("is-hovered");
+        if (dom.guideModeratorBubble) {
+            dom.guideModeratorBubble.textContent = GUIDE_MODERATOR_DEFAULT_TEXT;
+        }
+    }
 }
 
 function loadModuleStylesheet(appModuleName) {
@@ -290,7 +518,7 @@ function getEligibleMissions(categoryId) {
     );
 }
 
-/** Spustí sandbox s daným úkolem v soutěžním režimu. Výsledek zpracuje activeGame.onMissionFinished. */
+/** Spustí sandbox s daným úkolem v soutěžním režimu (zadání se zobrazí přímo nad úkolem před startem časovače). */
 function launchMission(mission, points) {
     appState.playedMissionIds.push(mission.id);
     appState.activeMission = mission;
@@ -307,6 +535,7 @@ function launchMission(mission, points) {
 // OTEVŘENÝ SANDBOX (Soutěžní mise vs. Volný trénink s moderator_ques)
 // ============================================================================
 function openSandboxMission(mission) {
+    stopSandboxTimer();
     setModeratorQuote("beforeSandbox");
     const startModule = mission.startModule || mission.appModule;
     loadModuleStylesheet(startModule);
@@ -322,15 +551,31 @@ function openSandboxMission(mission) {
     // Horní štítek nápovědy zůstává trvale skrytý (nápovědu drží moderátor ve volném tréninku)
     dom.sandboxHintWrapper?.classList.add("hidden");
 
-    appState.remainingLives = mission.maxMistakes || 3;
-    appState.remainingSeconds = TIME_LIMIT_BY_LEVEL[appState.userLevel] || TIME_LIMIT_BY_LEVEL[mission.difficulty] || 90;
+    const lives = mission.maxMistakes || 3;
+    const timeLimit = TIME_LIMIT_BY_LEVEL[appState.userLevel] || TIME_LIMIT_BY_LEVEL[mission.difficulty] || 90;
+    appState.remainingLives = lives;
+    appState.remainingSeconds = timeLimit;
 
     dom.sandboxTimerBox.classList.remove("hidden", "danger-pulse");
     dom.sandboxLivesBox.classList.remove("hidden");
     updateSandboxMetricsUI();
+    updateGuideModeratorVisibility();
 
-    startSandboxTimer();
     mountSandboxModule(startModule, mission);
+
+    if (dom.modalMissionBrief) {
+        const cat = GAME_DATA.categories.find(c => c.id === mission.categoryId);
+        const appName = cat ? cat.name.toUpperCase() : mission.appModule.toUpperCase();
+        dom.briefAppBadge.textContent = `${appName} (${mission.difficulty}-${diffName})`;
+        dom.briefPoints.textContent = `${appState.activePoints} bodů`;
+        dom.briefTopic.textContent = mission.topic;
+        dom.briefTaskDesc.textContent = mission.taskDescription;
+        dom.briefTimeLimit.textContent = `${timeLimit} s`;
+        dom.briefLives.textContent = `${lives}`;
+        dom.modalMissionBrief.classList.remove("hidden");
+    } else {
+        startSandboxTimer();
+    }
 }
 
 function startFreeSandbox(appModuleName, selectedMissionId = null) {
@@ -380,6 +625,7 @@ function startFreeSandbox(appModuleName, selectedMissionId = null) {
 
     dom.sandboxTimerBox.classList.add("hidden");
     dom.sandboxLivesBox.classList.add("hidden");
+    updateGuideModeratorVisibility();
 
     mountSandboxModule(startModule, activeMission);
 }
@@ -536,9 +782,10 @@ function startLearningMode() {
 
 function openLearningMission(missionId) {
     const mission = appState.learningMissions.find(m => m.id === missionId) || appState.learningMissions[0];
+    const startModule = mission.startModule || mission.appModule;
 
     appState.activeMission = mission;
-    loadModuleStylesheet(mission.appModule);
+    loadModuleStylesheet(startModule);
     showScreen("sandbox");
 
     setModeratorQuote("freeTraining");
@@ -566,8 +813,9 @@ function openLearningMission(missionId) {
     dom.sandboxHintWrapper?.classList.add("hidden");
     dom.sandboxTimerBox.classList.add("hidden");
     dom.sandboxLivesBox.classList.add("hidden");
+    updateGuideModeratorVisibility();
 
-    mountSandboxModule(mission.appModule, mission);
+    mountSandboxModule(startModule, mission);
 }
 
 /** Ukončí hru při vyčerpání 5 úkolů nebo když aktivní hra nemá další úkoly (force = vynucené ukončení). */

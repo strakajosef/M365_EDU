@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="cs">
 <head>
     <meta charset="UTF-8">
@@ -116,12 +117,23 @@
 
         <!-- POSTRANNÍ PANEL: SOUTĚŽNÍ STOLEČEK A MODERÁTOR -->
         <aside class="sidebar-panel">
-            <div class="podium-desk">
+            <div id="podium-desk" class="podium-desk">
                 <div class="podium-top"></div>
                 <div class="podium-body">
                     <span class="podium-label">SOUTĚŽNÍ STOLEČEK</span>
                     <div id="score-display" class="score-screen">0</div>
                     <span class="podium-unit">BODŮ</span>
+                </div>
+            </div>
+
+            <!-- Druhý moderátor: ve Volném tréninku a Režimu učení nahrazuje soutěžní stoleček -->
+            <div id="guide-moderator-box" class="guide-moderator-box hidden">
+                <div class="guide-moderator-bubble" id="guide-moderator-bubble">
+                    Proč tuto funkci umět?
+                </div>
+                <div id="guide-moderator-avatar" class="guide-moderator-avatar" role="button" tabindex="0" aria-label="Klikni na mě a já ti to řeknu">
+                    <img src="moderator_learn.png" alt="Moderátor učení">
+                    <span class="guide-moderator-badge">📖 Klikni pro vysvětlení dané funkce</span>
                 </div>
             </div>
 
@@ -169,11 +181,53 @@
         </div>
     </div>
 
+    <!-- MODÁLNÍ OKNO: ZADÁNÍ ÚKOLU PŘED STARTEM ČASOVAČE -->
+    <div id="modal-mission-brief" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="modal-card-header">
+                <span id="brief-app-badge" class="modal-badge">APLIKACE</span>
+                <span id="brief-points" class="modal-points">100 bodů</span>
+            </div>
+            <div class="modal-card-body">
+                <p class="topic-subtitle">Vylosovaný úkol</p>
+                <h2 id="brief-topic" class="question-title">Název úkolu</h2>
+                <div id="brief-task-desc" class="brief-task-box">Zadání praktického úkolu...</div>
+                <div class="brief-meta-row">
+                    <span class="metric-pill">⏱️ Časový limit: <strong id="brief-time-limit">90 s</strong></span>
+                    <span class="metric-pill">❤️ Pokusy: <strong id="brief-lives">3</strong></span>
+                </div>
+                <p class="brief-note">Časovač se spustí až po kliknutí na tlačítko „Jdu na to!“.</p>
+            </div>
+            <div class="modal-card-footer">
+                <button id="btn-start-mission" class="btn btn-primary">Jdu na to!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODÁLNÍ OKNO: PRŮVODCE FUNKCÍ (PROČ JE DOBRÉ TUTO FUNKCI UMĚT) -->
+    <div id="modal-mission-guide" class="modal-backdrop guide-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+        <div class="modal-card guide-modal-card">
+            <div class="guide-modal-header">
+                <div class="guide-modal-header-main">
+                    <div class="guide-modal-badges">
+                        <span id="guide-modal-app-badge" class="modal-badge">APLIKACE</span>
+                        <span id="guide-modal-diff-badge" class="modal-badge">0 – Základní</span>
+                    </div>
+                    <h2 id="guide-modal-title">Název funkce</h2>
+                    <p class="guide-modal-subtitle">Praktické vysvětlení významu funkce pro každodenní práci v Microsoft 365.</p>
+                </div>
+                <button type="button" id="btn-close-guide-modal" class="guide-modal-close" aria-label="Zavřít okno">✕</button>
+            </div>
+            <div id="guide-modal-body" class="guide-modal-body"></div>
+        </div>
+    </div>
+
     <!-- Plovoucí notifikace (Toast) -->
     <div id="sandbox-toast" class="sandbox-toast hidden"></div>
 
     <!-- NAČTENÍ SKRIPTŮ -->
     <script src="missions-data.js"></script>
+    <script src="mission-guides-data.js"></script>
     <script src="teams.js"></script>
     <script src="outlook.js"></script>
     <script src="onedrive.js"></script>
