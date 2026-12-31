@@ -56,8 +56,9 @@ window.GameRegistry = (function () {
         const button = article.querySelector("button");
         if (c.comingSoon) {
             button.disabled = true;
+            article.classList.add("disabled");
         } else {
-            button.addEventListener("click", () => game.start());
+            article.addEventListener("click", () => game.start());
         }
         return article;
     }

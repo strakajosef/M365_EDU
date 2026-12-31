@@ -2,16 +2,16 @@
  * ============================================================================
  * HRA JEDNORUKÝ BANDITA – M365 JACKPOT (jednoruky_bandita.js)
  * ============================================================================
- * 3 svislé skleněné kotouče s ikonami M365 aplikací.
- * - Spuštění tlačítkem ROZTOČ nebo zatažením za páku na pravé straně.
- * - Každý kotouč lze zastavit vlastním tlačítkem STOP.
- * - Bez zásahu hráče se kotouče zastavují automaticky zleva doprava po 5 s.
- * - Po zastavení všech 3 kotoučů se zobrazí přehled vylosovaných úkolů
- *   a po kliknutí na „Jdeme na to!“ se spustí postupně jeden po druhém.
+ * Živé interaktivní ovládací prvky a 3 otáčející se válce přesně zasazené
+ * do fotorealistického 3D skleněného automatu (bandita_cabinet.jpg).
+ * - Spuštění tlačítkem ROZTOČ nebo kliknutím na krystalovou páku vpravo.
+ * - Každý kotouč lze zastavit ručně tlačítkem STOP.
+ * - Bez zásahu hráče se kotouče zastavují samy po 5 s zleva doprava.
+ * - Po 2 s prodlevě se zobrazí přehled 3 úkolů a po kliknutí na „Jdeme na to!“
+ *   se spustí postupně jeden po druhém.
  */
 (function () {
     const REEL_COUNT = 3;
-    const CELL_HEIGHT = 86;
     const AUTO_STOP_SECONDS = 5;
     const SUMMARY_DELAY_MS = 2000;
 
@@ -20,7 +20,7 @@
     const state = {
         phase: "idle", // 'idle' | 'spinning' | 'summary' | 'playing' | 'done'
         categories: [],
-        reels: [], // [{ trackEl, wrapEl, stopBtn, offset, speed, stopped, landedCat, strip }]
+        reels: [], // [{ trackEl, wrapEl, stopBtn, pos, speed, stopped, landedCat, strip }]
         rafId: null,
         lastFrame: 0,
         autoTimer: null,
@@ -46,7 +46,7 @@
             buttonText: "Spustit M365 Jackpot",
             imageUrl: "card_bandita.jpg"
         },
-        cssFile: "jednoruky_bandita.css?v=1",
+        cssFile: "jednoruky_bandita.css?v=5",
         mountScreen,
         start,
         canContinue,
@@ -67,41 +67,38 @@
             </div>
 
             <div class="bandita-stage">
-                <div class="bandita-cabinet-wrap">
-                    <div class="bandita-cabinet">
-                        <div class="bandita-marquee">M365 JACKPOT</div>
-                        <div class="bandita-cabinet-top-meta">
-                            <span class="bandita-meta-chip">M365 EduAréna</span>
-                            <span class="bandita-meta-chip">3× série úkolů</span>
-                        </div>
+                <div class="bandita-photo-stage">
+                    <img class="bandita-photo-bg" src="bandita_cabinet.jpg" alt="M365 Jackpot automat">
 
-                        <div class="bandita-reels-window">
-                            <div class="bandita-payline" aria-hidden="true"></div>
-                            <div class="bandita-reel" data-reel="0"><div class="bandita-reel-track"></div></div>
-                            <div class="bandita-reel" data-reel="1"><div class="bandita-reel-track"></div></div>
-                            <div class="bandita-reel" data-reel="2"><div class="bandita-reel-track"></div></div>
-                        </div>
-
-                        <div class="bandita-controls">
-                            <div class="bandita-stop-row">
-                                <button type="button" class="bandita-stop-btn" data-stop="0" disabled>STOP</button>
-                                <button type="button" class="bandita-stop-btn" data-stop="1" disabled>STOP</button>
-                                <button type="button" class="bandita-stop-btn" data-stop="2" disabled>STOP</button>
-                            </div>
-                            <button type="button" class="bandita-spin-btn">Roztoč</button>
-                        </div>
+                    <!-- Překryvný holografický nadpis přes původní text v horním štítu -->
+                    <div class="bandita-marquee-overlay" aria-hidden="true">
+                        <span>M365 JACKPOT</span>
                     </div>
 
-                    <button type="button" class="bandita-lever" aria-label="Zatáhnout za páku a roztočit">
-                        <span class="bandita-lever-base"></span>
-                        <span class="bandita-lever-arm">
-                            <span class="bandita-lever-orb"></span>
-                        </span>
+                    <!-- 3 živé skleněné otáčející se válce přesně přes okna v obrázku -->
+                    <div class="bandita-reel bandita-reel-0" data-reel="0"><div class="bandita-reel-track"></div></div>
+                    <div class="bandita-reel bandita-reel-1" data-reel="1"><div class="bandita-reel-track"></div></div>
+                    <div class="bandita-reel bandita-reel-2" data-reel="2"><div class="bandita-reel-track"></div></div>
+
+                    <!-- Zlatý laserový paprsek propojující levou a pravou šipku přes živé válce -->
+                    <div class="bandita-payline-overlay" aria-hidden="true"></div>
+
+                    <!-- Interaktivní tlačítka STOP přesně přes skleněná tlačítka v obrázku -->
+                    <button type="button" class="bandita-stop-btn bandita-stop-0" data-stop="0" disabled>STOP</button>
+                    <button type="button" class="bandita-stop-btn bandita-stop-1" data-stop="1" disabled>STOP</button>
+                    <button type="button" class="bandita-stop-btn bandita-stop-2" data-stop="2" disabled>STOP</button>
+
+                    <!-- Hlavní tlačítko ROZTOČ -->
+                    <button type="button" class="bandita-spin-btn">ROZTOČ</button>
+
+                    <!-- Interaktivní oblast pravé krystalové páky -->
+                    <button type="button" class="bandita-lever-hit" aria-label="Zatáhnout za páku a roztočit">
+                        <span class="bandita-lever-pulse" aria-hidden="true"></span>
                     </button>
                 </div>
             </div>
 
-            <p class="bandita-hint">Klikni na <strong>Roztoč</strong> nebo zatáhni za páku vpravo. Kotouče zastavíš tlačítkem <strong>STOP</strong>, jinak se zastaví samy po 5 s zleva doprava.</p>
+            <p class="bandita-hint">Klikni na <strong>Roztoč</strong> nebo na svítící páku vpravo. Kotouče zastavíš tlačítkem <strong>STOP</strong>, jinak se zastaví samy po 5 s zleva doprava.</p>
 
             <!-- Přehledové okno vylosovaných 3 úkolů -->
             <div class="bandita-summary-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="bandita-summary-title">
@@ -125,7 +122,7 @@
         els = {
             section,
             spinBtn: section.querySelector(".bandita-spin-btn"),
-            leverBtn: section.querySelector(".bandita-lever"),
+            leverBtn: section.querySelector(".bandita-lever-hit"),
             summaryBackdrop: section.querySelector(".bandita-summary-backdrop"),
             jackpotBanner: section.querySelector(".bandita-jackpot-banner"),
             taskList: section.querySelector(".bandita-task-list"),
@@ -136,8 +133,8 @@
             wrapEl: section.querySelector(`[data-reel="${i}"]`),
             trackEl: section.querySelector(`[data-reel="${i}"] .bandita-reel-track`),
             stopBtn: section.querySelector(`[data-stop="${i}"]`),
-            offset: 0,
-            speed: 0,
+            pos: 0, // pozice v jednotkách dlaždic (škálování je responzivní)
+            speed: 0, // dlaždic za vteřinu
             stopped: true,
             landedCat: null,
             strip: []
@@ -149,6 +146,19 @@
             reel.stopBtn.addEventListener("click", () => stopReel(idx));
         });
         els.goBtn.addEventListener("click", startQueue);
+        window.addEventListener("resize", syncAllReelTransforms);
+    }
+
+    function applyReelTransform(reel) {
+        if (!reel.wrapEl || !reel.trackEl) return;
+        const cellH = reel.wrapEl.clientHeight / 3;
+        if (cellH > 0) {
+            reel.trackEl.style.transform = `translateY(-${(reel.pos * cellH).toFixed(1)}px)`;
+        }
+    }
+
+    function syncAllReelTransforms() {
+        state.reels.forEach(applyReelTransform);
     }
 
     function start() {
@@ -162,6 +172,8 @@
         buildReels();
         resetControlsUI();
         core().showScreen(game.id);
+        // Po zobrazení obrazovky zná prohlížeč skutečnou výšku válců -> přesné zarovnání
+        requestAnimationFrame(syncAllReelTransforms);
         core().setModeratorText("Vítej u M365 Jackpotu! Zatáhni za páku nebo klikni na Roztoč a vytoč si sérii 3 úkolů.");
         core().setModeratorAvatar("norm");
     }
@@ -195,23 +207,22 @@
     function buildReels() {
         const baseCats = state.categories.length ? state.categories : GAME_DATA.categories;
         state.reels.forEach((reel, idx) => {
-            // Pro plynulou smyčku opakujeme promíchaný seznam kategorií 4×
             const singlePass = shuffle(baseCats);
             const strip = [...singlePass, ...singlePass, ...singlePass, ...singlePass];
             reel.strip = singlePass;
             reel.trackEl.innerHTML = strip.map(cat => `
                 <div class="bandita-reel-cell">
-                    <img src="${cat.iconPlaceholder}" alt="${cat.name}">
-                    <span>${cat.name}</span>
+                    <div class="bandita-tile">
+                        <img src="${cat.iconPlaceholder}" alt="${cat.name}">
+                    </div>
                 </div>
             `).join("");
 
-            const startIdx = idx % singlePass.length;
-            reel.offset = startIdx * CELL_HEIGHT;
-            reel.trackEl.style.transform = `translateY(-${reel.offset}px)`;
+            reel.pos = idx % singlePass.length;
             reel.stopped = true;
             reel.landedCat = null;
             reel.wrapEl.classList.remove("is-spinning", "is-stopped");
+            applyReelTransform(reel);
         });
     }
 
@@ -231,24 +242,23 @@
         if (state.phase !== "idle" || state.categories.length === 0) return;
         state.phase = "spinning";
 
-        // Animace zatažení za páku
         els.leverBtn.classList.add("is-pulled");
         clearTimeout(state.leverTimer);
         state.leverTimer = setTimeout(() => {
             els.leverBtn.classList.remove("is-pulled");
-        }, 520);
+        }, 650);
 
         els.spinBtn.disabled = true;
         els.leverBtn.disabled = true;
         core().setModeratorText("Kotouče běží! Zastav si aplikace tlačítky STOP, nebo počkej 5 vteřin na automat.");
         core().setModeratorAvatar("ques");
 
-        // Každý kotouč má lehce jinou rychlost pro živý mechanický pocit
-        const baseSpeeds = [740, 860, 960];
+        // Rychlost v dlaždicích/s (každý válec lehce jiná)
+        const baseSpeeds = [8.4, 9.8, 11.2];
         state.reels.forEach((reel, idx) => {
             reel.stopped = false;
             reel.landedCat = null;
-            reel.speed = baseSpeeds[idx] + Math.random() * 140;
+            reel.speed = baseSpeeds[idx] + Math.random() * 1.6;
             reel.wrapEl.classList.remove("is-stopped");
             reel.wrapEl.classList.add("is-spinning");
             reel.stopBtn.disabled = false;
@@ -272,9 +282,9 @@
         state.reels.forEach(reel => {
             if (reel.stopped) return;
             anyRunning = true;
-            const cyclePx = reel.strip.length * CELL_HEIGHT;
-            reel.offset = (reel.offset + reel.speed * dt) % cyclePx;
-            reel.trackEl.style.transform = `translateY(-${reel.offset.toFixed(1)}px)`;
+            const len = reel.strip.length;
+            reel.pos = (reel.pos + reel.speed * dt) % len;
+            applyReelTransform(reel);
         });
 
         if (anyRunning) {
@@ -288,7 +298,6 @@
         state.autoTimer = null;
         state.autoTick = null;
 
-        // Vždy odpočítává nejlevější dosud běžící kotouč
         const nextIdx = state.reels.findIndex(r => !r.stopped);
         if (nextIdx === -1) {
             state.countdownReelIdx = -1;
@@ -330,9 +339,9 @@
 
         reel.stopped = true;
         const len = reel.strip.length;
-        const snappedCell = Math.round(reel.offset / CELL_HEIGHT) % len;
-        reel.offset = snappedCell * CELL_HEIGHT;
-        reel.trackEl.style.transform = `translateY(-${reel.offset}px)`;
+        const snappedCell = Math.round(reel.pos) % len;
+        reel.pos = snappedCell;
+        applyReelTransform(reel);
 
         // Střední viditelný řádek = (horní řádek + 1)
         const middleIdx = (snappedCell + 1) % len;
@@ -361,8 +370,6 @@
         const usedIds = new Set();
         const queue = [];
 
-        // Každému zastavenému kotouči přiřadíme unikátní úkol z dané aplikace
-        // (pokud stejná aplikace padne vícekrát a dojdou úkoly, vybereme jiný volný úkol)
         state.reels.forEach(reel => {
             const cat = reel.landedCat;
             let pool = cat
@@ -395,7 +402,6 @@
             return;
         }
 
-        // Když je k dispozici méně než 3 úkoly (např. málo misí v kategorii), upravíme počet kol
         core().setMaxQuestions?.(state.queue.length);
 
         const landedIds = state.reels.map(r => r.landedCat?.id).filter(Boolean);
