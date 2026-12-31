@@ -1,0 +1,637 @@
+/* ============================================================================
+   JEDNORUKÝ BANDITA – M365 JACKPOT (jednoruky_bandita.css)
+   Styl: Návrh 2 – Celoskleněný holografický automat (Dark Neon Glass)
+   ============================================================================ */
+
+@keyframes banditaLaserPulse {
+    0%, 100% { opacity: 0.85; box-shadow: 0 0 12px rgba(253, 224, 71, 0.85), 0 0 26px rgba(34, 211, 238, 0.6); }
+    50% { opacity: 1; box-shadow: 0 0 18px rgba(255, 251, 235, 1), 0 0 34px rgba(34, 211, 238, 0.85); }
+}
+
+@keyframes banditaOrbPulse {
+    0%, 100% {
+        box-shadow:
+            0 0 20px rgba(34, 211, 238, 0.82),
+            0 0 40px rgba(168, 85, 247, 0.45),
+            inset 0 0 14px rgba(255, 255, 255, 0.72);
+    }
+    50% {
+        box-shadow:
+            0 0 30px rgba(103, 232, 249, 1),
+            0 0 54px rgba(217, 70, 239, 0.65),
+            inset 0 0 18px rgba(255, 255, 255, 0.92);
+    }
+}
+
+@keyframes banditaLockFlash {
+    0% { box-shadow: 0 0 0 2px rgba(103, 232, 249, 0.95), 0 0 34px rgba(34, 211, 238, 0.9), inset 0 0 26px rgba(103, 232, 249, 0.55); }
+    100% { box-shadow: 0 0 0 1px rgba(103, 232, 249, 0.45), 0 0 18px rgba(34, 211, 238, 0.22), inset 0 0 18px rgba(15, 23, 42, 0.65); }
+}
+
+@keyframes banditaSummaryIn {
+    from { opacity: 0; transform: translateY(18px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.bandita-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 22px 28px;
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 50% 42%, rgba(5, 8, 22, 0.22) 0%, rgba(5, 8, 22, 0.72) 82%),
+        url("bandita_bg.jpg") center / cover no-repeat;
+    border: 1.5px solid rgba(103, 232, 249, 0.48);
+    box-shadow:
+        0 24px 62px rgba(0, 0, 0, 0.62),
+        0 0 36px rgba(34, 211, 238, 0.22),
+        0 0 72px rgba(168, 85, 247, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+}
+
+.bandita-screen.hidden { display: none; }
+
+.bandita-screen .jeopardy-header-info {
+    width: 100%;
+    margin-bottom: 0;
+    background: rgba(6, 11, 28, 0.74);
+    border-color: rgba(103, 232, 249, 0.36);
+}
+
+/* ============================================================================
+   CELOSKLENĚNÝ HOLOGRAFICKÝ AUTOMAT (NÁVRH 2)
+   ============================================================================ */
+.bandita-stage {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 0 8px;
+}
+
+.bandita-cabinet-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    max-width: 100%;
+}
+
+.bandita-cabinet {
+    position: relative;
+    width: min(620px, 84vw);
+    padding: 36px 26px 24px;
+    border-radius: 26px;
+    background:
+        linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(14, 28, 62, 0.56) 35%, rgba(10, 14, 34, 0.74) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 2px solid rgba(125, 211, 252, 0.58);
+    box-shadow:
+        0 0 0 1px rgba(192, 132, 252, 0.35),
+        0 28px 66px rgba(0, 0, 0, 0.68),
+        0 0 42px rgba(34, 211, 238, 0.24),
+        0 0 76px rgba(168, 85, 247, 0.2),
+        inset 0 2px 1px rgba(255, 255, 255, 0.42),
+        inset 0 -18px 36px rgba(14, 165, 233, 0.12);
+    z-index: 2;
+}
+
+/* Skosený holografický nadpis M365 JACKPOT */
+.bandita-marquee {
+    position: absolute;
+    top: -26px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 38px;
+    white-space: nowrap;
+    clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0 50%);
+    background:
+        linear-gradient(135deg, rgba(14, 165, 233, 0.42) 0%, rgba(79, 70, 229, 0.45) 50%, rgba(192, 38, 211, 0.42) 100%),
+        rgba(8, 16, 40, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 2px solid rgba(186, 230, 253, 0.92);
+    border-bottom: 2px solid rgba(232, 121, 249, 0.85);
+    box-shadow:
+        0 0 28px rgba(34, 211, 238, 0.55),
+        0 0 52px rgba(192, 38, 211, 0.32);
+    font-family: var(--font-sans);
+    font-size: clamp(1.08rem, 2.5vw, 1.42rem);
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    text-shadow: 0 0 14px rgba(103, 232, 249, 0.95), 0 0 26px rgba(217, 70, 239, 0.7);
+    z-index: 4;
+}
+
+.bandita-cabinet-top-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 0 4px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(186, 230, 253, 0.85);
+}
+
+.bandita-meta-chip {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(103, 232, 249, 0.4);
+}
+
+/* Okno se 3 skleněnými válci */
+.bandita-reels-window {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background:
+        linear-gradient(180deg, rgba(2, 6, 23, 0.82) 0%, rgba(12, 24, 56, 0.54) 50%, rgba(2, 6, 23, 0.86) 100%);
+    border: 1.5px solid rgba(103, 232, 249, 0.55);
+    box-shadow:
+        inset 0 14px 26px rgba(2, 6, 23, 0.88),
+        inset 0 -14px 26px rgba(2, 6, 23, 0.88),
+        0 0 22px rgba(34, 211, 238, 0.22);
+    overflow: hidden;
+}
+
+/* Zlatavo-azurová laserová výherní linie uprostřed kotoučů */
+.bandita-payline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 3px;
+    transform: translateY(-50%);
+    background: linear-gradient(90deg, #22D3EE 0%, #FDE047 22%, #FFFBEB 50%, #FDE047 78%, #22D3EE 100%);
+    animation: banditaLaserPulse 1.8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 6;
+}
+
+.bandita-payline::before,
+.bandita-payline::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.95));
+}
+.bandita-payline::before {
+    left: 2px;
+    border-left: 14px solid #67E8F9;
+}
+.bandita-payline::after {
+    right: 2px;
+    border-right: 14px solid #67E8F9;
+}
+
+/* Jednotlivý svislý válcový kotouč (viditelné 3 řádky × 86px = 258px) */
+.bandita-reel {
+    position: relative;
+    height: 258px;
+    border-radius: 14px;
+    overflow: hidden;
+    background:
+        linear-gradient(180deg, rgba(14, 28, 62, 0.45) 0%, rgba(56, 189, 248, 0.14) 50%, rgba(14, 28, 62, 0.45) 100%);
+    border: 1.5px solid rgba(165, 243, 252, 0.5);
+    box-shadow:
+        inset 0 0 18px rgba(34, 211, 238, 0.18),
+        0 0 16px rgba(15, 23, 42, 0.65);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bandita-reel:nth-child(2) {
+    border-color: rgba(165, 180, 252, 0.55);
+}
+.bandita-reel:nth-child(3) {
+    border-color: rgba(216, 180, 254, 0.55);
+}
+
+/* Stínování válce nahoře/dole + lesklý odlesk zakřiveného skla */
+.bandita-reel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(180deg,
+            rgba(3, 8, 22, 0.84) 0%,
+            rgba(3, 8, 22, 0.26) 27%,
+            rgba(255, 255, 255, 0.1) 34%,
+            rgba(255, 255, 255, 0.04) 50%,
+            rgba(255, 255, 255, 0.08) 66%,
+            rgba(3, 8, 22, 0.28) 73%,
+            rgba(3, 8, 22, 0.86) 100%
+        );
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.bandita-reel.is-stopped {
+    border-color: #67E8F9;
+    animation: banditaLockFlash 0.55s ease-out forwards;
+}
+
+.bandita-reel.is-spinning .bandita-reel-track {
+    filter: blur(0.6px);
+}
+
+.bandita-reel-track {
+    display: flex;
+    flex-direction: column;
+    will-change: transform;
+}
+
+.bandita-reel-cell {
+    height: 86px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 6px;
+    border-bottom: 1px solid rgba(125, 211, 252, 0.2);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(15, 23, 42, 0.12) 100%);
+}
+
+.bandita-reel-cell img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+}
+
+.bandita-reel-cell span {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #E0F2FE;
+    letter-spacing: 0.02em;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+}
+
+/* ============================================================================
+   OVLÁDACÍ PANEL: 3× STOP + ROZTOČ
+   ============================================================================ */
+.bandita-controls {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.bandita-stop-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    padding: 0 16px;
+}
+
+.bandita-stop-btn {
+    font-family: var(--font-sans);
+    padding: 11px 8px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    cursor: pointer;
+    border: 1.5px solid rgba(125, 211, 252, 0.78);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(6, 182, 212, 0.26) 45%, rgba(124, 58, 237, 0.36) 100%),
+        rgba(8, 16, 40, 0.72);
+    box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+        0 0 18px rgba(34, 211, 238, 0.32),
+        0 6px 14px rgba(0, 0, 0, 0.45);
+    transition: transform 0.14s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    white-space: nowrap;
+}
+
+.bandita-stop-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: #FFFFFF;
+    box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.75),
+        0 0 26px rgba(34, 211, 238, 0.65),
+        0 8px 18px rgba(0, 0, 0, 0.5);
+}
+
+.bandita-stop-btn.is-countdown {
+    border-color: #FDE047;
+    box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.62),
+        0 0 22px rgba(253, 224, 71, 0.52),
+        0 6px 14px rgba(0, 0, 0, 0.45);
+}
+
+.bandita-stop-btn.is-locked {
+    border-color: rgba(52, 211, 153, 0.72);
+    background:
+        linear-gradient(180deg, rgba(16, 185, 129, 0.32), rgba(6, 78, 59, 0.55));
+    color: #D1FAE5;
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.32);
+    cursor: default;
+}
+
+.bandita-stop-btn:disabled:not(.is-locked) {
+    opacity: 0.42;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.bandita-spin-btn {
+    min-width: 248px;
+    padding: 13px 38px;
+    border-radius: 14px;
+    font-family: var(--font-sans);
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    cursor: pointer;
+    border: 2px solid rgba(186, 230, 253, 0.88);
+    background:
+        linear-gradient(135deg, rgba(6, 182, 212, 0.86) 0%, rgba(79, 70, 229, 0.88) 52%, rgba(192, 38, 211, 0.86) 100%);
+    box-shadow:
+        inset 0 2px 1px rgba(255, 255, 255, 0.55),
+        0 0 32px rgba(34, 211, 238, 0.52),
+        0 0 54px rgba(192, 38, 211, 0.3),
+        0 10px 24px rgba(0, 0, 0, 0.52);
+    transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.bandita-spin-btn:hover:not(:disabled) {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.72),
+        0 0 42px rgba(34, 211, 238, 0.82),
+        0 0 68px rgba(192, 38, 211, 0.52),
+        0 14px 30px rgba(0, 0, 0, 0.6);
+}
+
+.bandita-spin-btn:active:not(:disabled) {
+    transform: scale(0.98);
+    filter: brightness(1.12);
+}
+
+.bandita-spin-btn:disabled {
+    opacity: 0.45;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* ============================================================================
+   INTERAKTIVNÍ SKLENĚNÁ PÁKA NA PRAVÉ STRANĚ AUTOMATU
+   ============================================================================ */
+.bandita-lever {
+    position: relative;
+    width: 66px;
+    height: 210px;
+    margin-left: -4px;
+    display: flex;
+    align-items: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 3;
+    outline: none;
+}
+
+.bandita-lever:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.bandita-lever-base {
+    position: absolute;
+    left: 0;
+    bottom: 26px;
+    width: 28px;
+    height: 64px;
+    border-radius: 0 14px 14px 0;
+    background: linear-gradient(180deg, rgba(165, 243, 252, 0.5), rgba(30, 41, 59, 0.85), rgba(168, 85, 247, 0.45));
+    border: 1.5px solid rgba(165, 243, 252, 0.72);
+    border-left: none;
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.bandita-lever-arm {
+    position: absolute;
+    left: 14px;
+    bottom: 58px;
+    width: 10px;
+    height: 126px;
+    transform-origin: 50% 100%;
+    transform: rotate(12deg);
+    border-radius: 6px;
+    background: linear-gradient(90deg, rgba(224, 242, 254, 0.9), rgba(56, 189, 248, 0.45), rgba(192, 132, 252, 0.65));
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.48);
+    transition: transform 0.32s cubic-bezier(0.32, 1.4, 0.5, 1);
+}
+
+.bandita-lever-orb {
+    position: absolute;
+    top: -26px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 34% 30%, #FFFFFF 0%, #A5F3FC 28%, #06B6D4 62%, #7C3AED 100%);
+    border: 2px solid rgba(224, 242, 254, 0.9);
+    animation: banditaOrbPulse 2.2s ease-in-out infinite;
+    transition: transform 0.2s ease;
+}
+
+.bandita-lever:hover:not(:disabled) .bandita-lever-orb {
+    transform: translateX(-50%) scale(1.08);
+}
+
+.bandita-lever.is-pulled .bandita-lever-arm {
+    transform: rotate(150deg);
+}
+
+.bandita-hint {
+    margin: 0;
+    color: #CBD5E1;
+    font-size: 0.87rem;
+    font-weight: 500;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
+/* ============================================================================
+   PŘEHLEDOVÉ OKNO VYLOSOVANÝCH ÚKOLŮ ("JDEME NA TO!")
+   ============================================================================ */
+.bandita-summary-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(4, 8, 22, 0.76);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 20;
+}
+
+.bandita-summary-card {
+    width: 100%;
+    max-width: 580px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(168deg, rgba(12, 20, 46, 0.97), rgba(7, 11, 28, 0.98));
+    border: 1.5px solid rgba(103, 232, 249, 0.58);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78), 0 0 38px rgba(34, 211, 238, 0.26);
+    color: #F1F5F9;
+    animation: banditaSummaryIn 0.26s ease;
+}
+
+.bandita-summary-header {
+    padding: 18px 24px;
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.85), rgba(79, 70, 229, 0.88), rgba(192, 38, 211, 0.82));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.bandita-summary-header h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: #FFFFFF;
+}
+
+.bandita-summary-body {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bandita-jackpot-banner {
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, rgba(253, 224, 71, 0.18), rgba(245, 158, 11, 0.24));
+    border: 1.5px solid rgba(253, 224, 71, 0.7);
+    color: #FEF08A;
+    font-weight: 800;
+    font-size: 0.92rem;
+    text-align: center;
+    text-shadow: 0 0 12px rgba(253, 224, 71, 0.45);
+}
+
+.bandita-task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.bandita-task-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 15px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.76);
+    border: 1px solid rgba(103, 232, 249, 0.34);
+}
+
+.bandita-task-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #22D3EE, #6366F1);
+    color: #050916;
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.bandita-task-item img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.bandita-task-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.bandita-task-meta {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #7DD3FC;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.bandita-task-topic {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-top: 2px;
+}
+
+.bandita-task-points {
+    font-family: var(--font-mono);
+    font-weight: 800;
+    color: #FDE047;
+    white-space: nowrap;
+}
+
+.bandita-summary-footer {
+    padding: 16px 24px;
+    border-top: 1px solid rgba(103, 232, 249, 0.24);
+    background: rgba(5, 8, 22, 0.65);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* Responzivita */
+@media (max-width: 760px) {
+    .bandita-cabinet { padding: 34px 14px 18px; width: min(460px, 86vw); }
+    .bandita-reels-window { gap: 8px; padding: 10px; }
+    .bandita-stop-row { gap: 8px; padding: 0 10px; }
+    .bandita-stop-btn { font-size: 0.74rem; padding: 9px 4px; }
+    .bandita-lever { width: 44px; height: 160px; }
+    .bandita-lever-arm { height: 96px; left: 8px; }
+    .bandita-lever-orb { width: 32px; height: 32px; top: -20px; }
+    .bandita-reel-cell img { width: 38px; height: 38px; }
+}

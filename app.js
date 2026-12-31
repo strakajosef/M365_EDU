@@ -545,6 +545,7 @@ function loadModuleStylesheet(appModuleName) {
 /** Resetuje běh hry a nastaví ji jako aktivní. */
 function beginGame(game) {
     appState.activeGame = game;
+    appState.maxQuestions = game.maxQuestions || GAME_DATA.config.maxQuestionsPerGame;
     appState.score = 0;
     appState.answeredCount = 0;
     appState.wrongTopics = [];
@@ -992,6 +993,10 @@ window.EduaCore = {
     getEligibleMissions,
     launchMission,
     checkGameEnd,
+    setMaxQuestions(count) {
+        appState.maxQuestions = count;
+        updateCounterUI();
+    },
     setModeratorQuote,
     setModeratorAvatar,
     setModeratorText(text) {
