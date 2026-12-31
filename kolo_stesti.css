@@ -1,165 +1,320 @@
 /* ============================================================================
-   KOLO ŠTĚSTÍ (kolo_stesti.css) – styl pouze pro obrazovku kola
+   KOLO ŠTĚSTÍ (kolo_stesti.css) – 3D HOLOGRAFICKÉ SKLENĚNÉ KOLO (SHOW MODE)
    ============================================================================ */
+
+@keyframes pointerPrismPulse {
+    0%, 100% {
+        filter: drop-shadow(0 0 10px rgba(103, 232, 249, 0.95)) drop-shadow(0 0 22px rgba(56, 189, 248, 0.55));
+    }
+    50% {
+        filter: drop-shadow(0 0 18px rgba(224, 242, 254, 1)) drop-shadow(0 0 34px rgba(168, 85, 247, 0.85));
+    }
+}
+
+@keyframes hudArcFloat {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.88; }
+    50% { transform: scale(1.02) rotate(1deg); opacity: 1; }
+}
+
+@keyframes iconFlyOut {
+    0% {
+        opacity: 0;
+        transform: translate(var(--sx), var(--sy)) scale(0.45) rotate(0deg);
+    }
+    14% {
+        opacity: 1;
+        transform: translate(
+            calc(var(--sx) + var(--dx) * 0.14),
+            calc(var(--sy) + var(--dy) * 0.14)
+        ) scale(1.1) rotate(calc(var(--rot) * 0.16));
+    }
+    68% {
+        opacity: 0.92;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(
+            calc(var(--sx) + var(--dx)),
+            calc(var(--sy) + var(--dy))
+        ) scale(1.48) rotate(var(--rot));
+    }
+}
 
 .kolo-screen {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
-    padding: 18px 16px 24px;
-    border-radius: 16px;
-    background: #05060f url("kolo-bg.jpg") center / cover no-repeat;
-    border: 1px solid #2a2750;
-    box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.6);
+    gap: 14px;
+    padding: 20px 24px 28px;
+    border-radius: 20px;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(5, 8, 22, 0.14) 0%, rgba(5, 8, 22, 0.62) 78%),
+        url("neon_arena_bg.jpg") center / cover no-repeat;
+    border: 1.5px solid rgba(103, 232, 249, 0.48);
+    box-shadow:
+        0 24px 62px rgba(0, 0, 0, 0.62),
+        0 0 38px rgba(34, 211, 238, 0.24),
+        0 0 74px rgba(168, 85, 247, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
     position: relative;
     overflow: hidden;
+    flex: 1;
 }
 
-.kolo-screen.hidden {
-    display: none;
-}
+.kolo-screen.hidden { display: none; }
 
 .kolo-screen .jeopardy-header-info {
     width: 100%;
-    color: #e5e7eb;
+    margin-bottom: 0;
+    background: rgba(6, 11, 28, 0.72);
+    border-color: rgba(103, 232, 249, 0.36);
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.14);
 }
 
-.kolo-screen .jeopardy-header-info b,
-.kolo-screen .jeopardy-header-info strong {
-    color: #ffffff;
+.kolo-banner {
+    padding: 7px 30px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(168, 85, 247, 0.26));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(165, 243, 252, 0.7);
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: 1.18rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    box-shadow:
+        0 0 26px rgba(34, 211, 238, 0.38),
+        0 0 48px rgba(168, 85, 247, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    text-shadow: 0 0 16px rgba(103, 232, 249, 0.9);
 }
 
-.kolo-screen > *:not(.kolo-coins) {
+/* 3D perspektivní scéna kola s HUD oblouky a částicemi */
+.kolo-wheel-stage {
     position: relative;
+    width: min(520px, 92vw);
+    height: min(440px, 78vw);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1100px;
+    margin: 2px 0;
+}
+
+.kolo-hud-arcs {
+    position: absolute;
+    inset: -12px -18px;
+    pointer-events: none;
+    z-index: 0;
+    animation: hudArcFloat 5.5s ease-in-out infinite;
+}
+
+.kolo-hud-arcs svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.45));
+}
+
+/* Dynamické 3D natočení kola na bok jako v náhledu */
+.kolo-wheel-box {
+    position: relative;
+    width: min(390px, 76vw);
+    aspect-ratio: 1;
+    transform: rotateX(16deg) rotateY(-12deg);
+    transform-style: preserve-3d;
     z-index: 1;
 }
 
-.kolo-wheel-box {
-    position: relative;
-    width: min(340px, 80vw);
-    aspect-ratio: 1;
-    margin-top: 14px;
-}
-
-.kolo-wheel-box::after {
+/* Vnější neonová aura za kolem */
+.kolo-wheel-box::before {
     content: "";
     position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 22%;
-    height: 22%;
-    transform: translate(-50%, -50%);
+    inset: -18px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #fde68a, #d4a017 55%, #92400e);
-    box-shadow: 0 0 0 4px #7a4f00, 0 4px 10px rgba(0, 0, 0, 0.4);
-    z-index: 2;
+    background: conic-gradient(from 0deg, rgba(34, 211, 238, 0.42), rgba(99, 102, 241, 0.32), rgba(192, 132, 252, 0.42), rgba(244, 114, 182, 0.34), rgba(34, 211, 238, 0.42));
+    filter: blur(22px);
+    opacity: 0.72;
+    transform: translateZ(-20px);
     pointer-events: none;
-}
-
-.kolo-pointer {
-    position: absolute;
-    top: -14px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 0;
-    border-left: 14px solid transparent;
-    border-right: 14px solid transparent;
-    border-top: 28px solid #7c3aed;
-    z-index: 3;
-    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4));
 }
 
 .kolo-wheel {
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    border: 8px solid #d4a017;
-    box-shadow: 0 0 0 4px #7a4f00, 0 12px 32px rgba(0, 0, 0, 0.55);
-    overflow: hidden;
     will-change: transform;
+    z-index: 1;
+    filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.65));
 }
 
-.kolo-label-wrap {
+.kolo-wheel-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Středový neotáčející se holografický reaktor */
+.kolo-hub {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 34%;
+    height: 34%;
+    transform: translate(-50%, -50%) translateZ(14px);
+    pointer-events: none;
+    z-index: 3;
+    filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.65));
+}
+
+.kolo-hub svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Krystalový skleněný ukazatel (3D jehlan) */
+.kolo-pointer {
+    position: absolute;
+    top: -32px;
+    left: 50%;
+    width: 58px;
+    height: 64px;
+    transform: translateX(-50%) translateZ(26px);
+    z-index: 5;
+    pointer-events: none;
+    animation: pointerPrismPulse 1.8s ease-in-out infinite;
+}
+
+.kolo-pointer svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Částice – vylétávající obrysové ikonky M365 aplikací při čtvrtotáčce */
+.kolo-particles {
     position: absolute;
     inset: 0;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
     pointer-events: none;
+    z-index: 6;
+    overflow: visible;
 }
 
-.kolo-icon {
-    margin-top: 9%;
-    width: 30px;
-    height: 30px;
-    border-radius: 7px;
-    background: #fff;
-    padding: 3px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+.kolo-flying-icon {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
+    filter: drop-shadow(0 0 10px currentColor) drop-shadow(0 0 20px currentColor);
+    animation: iconFlyOut 1.55s cubic-bezier(0.18, 0.65, 0.25, 1) forwards;
+    will-change: transform, opacity;
+}
+
+.kolo-flying-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
 }
 
 .kolo-power {
-    width: min(340px, 80vw);
+    width: min(390px, 84vw);
 }
 
 .kolo-power-track {
-    height: 18px;
-    border-radius: 9px;
-    background: #ffffff;
-    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    height: 14px;
+    border-radius: 999px;
+    background: rgba(8, 16, 40, 0.68);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(165, 243, 252, 0.55);
+    box-shadow: 0 0 16px rgba(34, 211, 238, 0.22), inset 0 2px 8px rgba(0, 0, 0, 0.65);
     overflow: hidden;
 }
 
 .kolo-power-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #fca5a5, #e11d48, #c8102e);
+    border-radius: 999px;
+    background: linear-gradient(90deg, #22D3EE 0%, #6366F1 48%, #C026D3 80%, #F43F5E 100%);
+    box-shadow: 0 0 20px rgba(103, 232, 249, 0.9);
 }
 
 .kolo-power-text {
     display: block;
-    margin-top: 6px;
+    margin-top: 7px;
     text-align: center;
-    font-weight: 600;
-    color: #fca5a5;
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #E0F2FE;
+    letter-spacing: 0.06em;
+    text-shadow: 0 0 12px rgba(34, 211, 238, 0.78);
 }
 
 .kolo-spin-btn {
-    min-width: 200px;
-    padding: 12px 28px;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #3b0a0a;
-    border: none;
-    background: linear-gradient(180deg, #fde68a, #d97706);
-    box-shadow: 0 4px 0 #92400e, 0 6px 14px rgba(0, 0, 0, 0.4);
+    min-width: 236px;
+    padding: 13px 36px;
+    border-radius: 999px;
+    font-size: 1.06rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    border: 2px solid rgba(186, 230, 253, 0.85);
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.84) 0%, rgba(79, 70, 229, 0.88) 50%, rgba(217, 70, 239, 0.84) 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow:
+        0 0 34px rgba(34, 211, 238, 0.55),
+        0 0 54px rgba(217, 70, 239, 0.34),
+        0 12px 28px rgba(0, 0, 0, 0.55),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.5);
     user-select: none;
     touch-action: none;
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.kolo-spin-btn:hover:not(:disabled) {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow:
+        0 0 44px rgba(34, 211, 238, 0.85),
+        0 0 70px rgba(217, 70, 239, 0.55),
+        0 16px 34px rgba(0, 0, 0, 0.6),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.62);
+}
+
+.kolo-spin-btn:active:not(:disabled) {
+    transform: scale(0.98);
+    filter: brightness(1.14);
 }
 
 .kolo-spin-btn:disabled {
-    opacity: 0.5;
+    opacity: 0.42;
+    box-shadow: none;
     cursor: not-allowed;
 }
 
 .kolo-hint {
     margin: 0;
-    color: #e5e7eb;
-    font-size: 0.9rem;
+    color: #CBD5E1;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
 }
 
-.kolo-banner {
-    margin-top: 4px;
-    padding: 6px 22px;
-    border-radius: 10px;
-    background: linear-gradient(180deg, #fde68a, #b45309);
-    color: #5c0c0c;
-    font-family: Georgia, serif;
-    font-weight: 900;
-    font-size: 1.3rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+@media (max-width: 640px) {
+    .kolo-wheel-stage {
+        height: min(350px, 82vw);
+    }
+    .kolo-flying-icon {
+        width: 28px;
+        height: 28px;
+        margin: -14px 0 0 -14px;
+    }
 }

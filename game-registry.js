@@ -40,7 +40,7 @@ window.GameRegistry = (function () {
         article.className = "game-card";
         article.id = `card-${game.id}`;
         const imageStyle = c.imageUrl
-            ? `background: #fff url('${c.imageUrl}') center / contain no-repeat;`
+            ? `background: #070B19 url('${c.imageUrl}') center / cover no-repeat;`
             : (c.imageStyle || "");
         article.innerHTML = `
             <div class="game-card-image placeholder-box" style="${imageStyle}">

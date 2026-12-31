@@ -14,7 +14,7 @@
             tagClass: "tag-active",
             description: "Najdi cestu z kanceláře dřív, než tě chytí šéf. Hra je ve výstavbě.",
             buttonText: "Ve výstavbě",
-            imageUrl: "ve_vystavbe.png",
+            imageUrl: "card_coming_soon.jpg",
             comingSoon: true
         },
         // Hra nemá zatím žádnou obrazovku ani logiku; start se nikdy nevolá (tlačítko je neaktivní)

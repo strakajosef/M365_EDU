@@ -27,6 +27,7 @@ const appState = {
     answeredCount: 0,
     maxQuestions: GAME_DATA.config.maxQuestionsPerGame,
     wrongTopics: [],
+    roundResults: [],
     learningMissions: [],
     playedMissionIds: [],
 
@@ -37,6 +38,7 @@ const appState = {
     activeGame: null,
 
     timerInterval: null,
+    totalSeconds: 0,
     remainingSeconds: 0,
     remainingLives: 3,
     loadedCssLink: null,
@@ -70,6 +72,8 @@ const dom = {
     sandboxHintPopup: document.getElementById("sandbox-hint-popup"),
     sandboxTimerBox: document.getElementById("sandbox-timer-box"),
     sandboxTimer: document.getElementById("sandbox-timer"),
+    sandboxTimerTrack: document.getElementById("sandbox-timer-track"),
+    sandboxTimerBar: document.getElementById("sandbox-timer-bar"),
     sandboxLivesBox: document.getElementById("sandbox-lives-box"),
     sandboxLives: document.getElementById("sandbox-lives"),
     sandboxViewport: document.getElementById("sandbox-viewport"),
@@ -93,6 +97,11 @@ const dom = {
     guideModalTitle: document.getElementById("guide-modal-title"),
     guideModalBody: document.getElementById("guide-modal-body"),
     btnCloseGuideModal: document.getElementById("btn-close-guide-modal"),
+
+    // Upozornění k ukončení Microsoft To Do
+    modalTodoNotice: document.getElementById("modal-todo-notice"),
+    btnTodoContinue: document.getElementById("btn-todo-continue"),
+    btnTodoSwitchPlanner: document.getElementById("btn-todo-switch-planner"),
 
     // Vyhodnocení Modal
     modalEvaluation: document.getElementById("modal-evaluation"),
@@ -129,11 +138,25 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // 2. Spuštění Volného tréninku
+    // 2. Spuštění Volného tréninku (s doplněním ladících ikonek aplikací)
     document.querySelectorAll("[data-free-app]").forEach(btn => {
+        const appName = btn.getAttribute("data-free-app");
+        const cat = GAME_DATA.categories.find(c => c.id === appName);
+        if (cat?.iconPlaceholder && !btn.querySelector(".free-app-icon")) {
+            const icon = document.createElement("img");
+            icon.className = "free-app-icon";
+            icon.src = cat.iconPlaceholder;
+            icon.alt = "";
+            icon.setAttribute("aria-hidden", "true");
+            btn.prepend(icon);
+        }
         btn.addEventListener("click", (e) => {
             e.stopPropagation();
-            const appName = btn.getAttribute("data-free-app");
+            if (appName === "todo" && dom.modalTodoNotice) {
+                dom.modalTodoNotice.classList.remove("hidden");
+                dom.btnTodoSwitchPlanner?.focus();
+                return;
+            }
             startFreeSandbox(appName);
         });
     });
@@ -263,9 +286,34 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    if (dom.btnTodoContinue) {
+        dom.btnTodoContinue.addEventListener("click", () => {
+            dom.modalTodoNotice?.classList.add("hidden");
+            startFreeSandbox("todo");
+        });
+    }
+
+    if (dom.btnTodoSwitchPlanner) {
+        dom.btnTodoSwitchPlanner.addEventListener("click", () => {
+            dom.modalTodoNotice?.classList.add("hidden");
+            startFreeSandbox("planner");
+        });
+    }
+
+    if (dom.modalTodoNotice) {
+        dom.modalTodoNotice.addEventListener("click", (e) => {
+            if (e.target === dom.modalTodoNotice) {
+                dom.modalTodoNotice.classList.add("hidden");
+            }
+        });
+    }
+
     document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && dom.modalMissionGuide && !dom.modalMissionGuide.classList.contains("hidden")) {
             closeMissionGuideModal();
+        }
+        if (e.key === "Escape" && dom.modalTodoNotice && !dom.modalTodoNotice.classList.contains("hidden")) {
+            dom.modalTodoNotice.classList.add("hidden");
         }
     });
 
@@ -313,10 +361,16 @@ function setModeratorAvatar(type, durationMs = 0) {
  * Zobrazí obrazovku "screen-<name>" (menu, sandbox nebo obrazovka libovolné hry).
  * Návrat do menu zruší časovače aktivní hry.
  */
+function updateThemeMode(screenName) {
+    const isShowMode = screenName !== "menu" && screenName !== "sandbox";
+    document.body.classList.toggle("show-mode", isShowMode);
+}
+
 function showScreen(screenName) {
     if (screenName === "menu") {
         appState.activeGame?.cancel?.();
         dom.modalMissionBrief?.classList.add("hidden");
+        dom.modalTodoNotice?.classList.add("hidden");
         closeMissionGuideModal();
     }
     document.querySelectorAll(".screen").forEach(s => {
@@ -324,6 +378,7 @@ function showScreen(screenName) {
     });
     dom.btnBackToMenu.classList.toggle("hidden", screenName === "menu");
     dom.speechBubble?.classList.remove("hint-active");
+    updateThemeMode(screenName);
     updateGuideModeratorVisibility();
 }
 
@@ -493,6 +548,7 @@ function beginGame(game) {
     appState.score = 0;
     appState.answeredCount = 0;
     appState.wrongTopics = [];
+    appState.roundResults = [];
     appState.playedMissionIds = [];
     appState.isFreeTraining = false;
 
@@ -554,11 +610,14 @@ function openSandboxMission(mission) {
     const lives = mission.maxMistakes || 3;
     const timeLimit = TIME_LIMIT_BY_LEVEL[appState.userLevel] || TIME_LIMIT_BY_LEVEL[mission.difficulty] || 90;
     appState.remainingLives = lives;
+    appState.totalSeconds = timeLimit;
     appState.remainingSeconds = timeLimit;
 
     dom.sandboxTimerBox.classList.remove("hidden", "danger-pulse");
+    dom.sandboxTimerTrack?.classList.remove("hidden");
     dom.sandboxLivesBox.classList.remove("hidden");
     updateSandboxMetricsUI();
+    updateThemeMode("sandbox");
     updateGuideModeratorVisibility();
 
     mountSandboxModule(startModule, mission);
@@ -624,7 +683,9 @@ function startFreeSandbox(appModuleName, selectedMissionId = null) {
     dom.sandboxHintWrapper?.classList.add("hidden");
 
     dom.sandboxTimerBox.classList.add("hidden");
+    dom.sandboxTimerTrack?.classList.add("hidden");
     dom.sandboxLivesBox.classList.add("hidden");
+    updateThemeMode("sandbox");
     updateGuideModeratorVisibility();
 
     mountSandboxModule(startModule, activeMission);
@@ -721,6 +782,17 @@ function updateSandboxMetricsUI() {
     const secs = String(appState.remainingSeconds % 60).padStart(2, "0");
     dom.sandboxTimer.textContent = `${mins}:${secs}`;
     dom.sandboxLives.textContent = `${appState.remainingLives} / ${appState.activeMission?.maxMistakes || 3}`;
+
+    if (dom.sandboxTimerBar) {
+        const pct = appState.totalSeconds > 0
+            ? Math.max(0, Math.min(100, (appState.remainingSeconds / appState.totalSeconds) * 100))
+            : 0;
+        dom.sandboxTimerBar.style.width = `${pct}%`;
+        const isDanger = pct <= 25 || appState.remainingSeconds <= 10;
+        const isWarn = !isDanger && pct <= 50;
+        dom.sandboxTimerBar.classList.toggle("timer-warn", isWarn);
+        dom.sandboxTimerBar.classList.toggle("timer-danger", isDanger);
+    }
 }
 
 function finishSandboxMission(isSuccess, message) {
@@ -738,6 +810,7 @@ function finishSandboxMission(isSuccess, message) {
         recordMistakeTopic(appState.activeMission);
     }
 
+    appState.roundResults.push(isSuccess ? "win" : "loss");
     appState.answeredCount++;
     updateCounterUI();
 
@@ -812,7 +885,9 @@ function openLearningMission(missionId) {
     dom.btnAbortSandbox.textContent = "Ukončit učení";
     dom.sandboxHintWrapper?.classList.add("hidden");
     dom.sandboxTimerBox.classList.add("hidden");
+    dom.sandboxTimerTrack?.classList.add("hidden");
     dom.sandboxLivesBox.classList.add("hidden");
+    updateThemeMode("sandbox");
     updateGuideModeratorVisibility();
 
     mountSandboxModule(startModule, mission);
@@ -876,6 +951,18 @@ function updateScoreUI(delta) {
 function updateCounterUI() {
     document.querySelectorAll("[data-game-counter]").forEach(el => {
         el.textContent = `${appState.answeredCount} / ${appState.maxQuestions}`;
+    });
+    document.querySelectorAll("[data-game-progress]").forEach(el => {
+        const dots = [];
+        for (let i = 0; i < appState.maxQuestions; i++) {
+            const res = appState.roundResults[i];
+            let cls = "progress-dot dot-pending";
+            if (res === "win") cls = "progress-dot dot-win";
+            else if (res === "loss") cls = "progress-dot dot-loss";
+            else if (i === appState.answeredCount) cls = "progress-dot dot-current";
+            dots.push(`<span class="${cls}" aria-hidden="true"></span>`);
+        }
+        el.innerHTML = dots.join("");
     });
 }
 

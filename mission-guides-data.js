@@ -35,7 +35,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft 365 Copilot", url: "https://support.microsoft.com/cs-cz/copilot" }
+            { title: "Oficiální návod k Microsoft 365 Copilot", url: "https://support.microsoft.com/cs-cz/microsoft-365-copilot/get-started-with-microsoft-365-copilot-library" }
         ]
     },
     m_copilot_1: {
@@ -48,7 +48,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft 365 Copilot", url: "https://support.microsoft.com/cs-cz/copilot" }
+            { title: "Oficiální návod k Microsoft 365 Copilot", url: "https://support.microsoft.com/cs-cz/microsoft-365-copilot/build-your-own-agent-with-microsoft-365-copilot" }
         ]
     },
     m_copilot_2: {
@@ -61,7 +61,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft 365 Copilot", url: "https://support.microsoft.com/cs-cz/copilot" }
+            { title: "Oficiální návod k Microsoft 365 Copilot", url: "https://support.microsoft.com/cs-cz/microsoft-365-copilot/get-started-with-create-in-the-microsoft-365-copilot-app" }
         ]
     },
     m_copilot_3: {
@@ -74,7 +74,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft 365 Copilot", url: "https://support.microsoft.com/cs-cz/copilot" }
+            { title: "Oficiální návod k Microsoft 365 Copilot", url: "https://support.microsoft.com/cs-cz/microsoft-365-copilot/use-branded-templates-in-the-microsoft-365-copilot-app" }
         ]
     },
     m_copilot_4: {
@@ -87,7 +87,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft 365 Copilot", url: "https://support.microsoft.com/cs-cz/copilot" }
+            { title: "Oficiální návod k Microsoft 365 Copilot", url: "https://support.microsoft.com/cs-cz/outlook/copilot-tutorial-draft-an-email" }
         ]
     },
     m_copilot_5: {
@@ -100,7 +100,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft 365 Copilot", url: "https://support.microsoft.com/cs-cz/copilot" }
+            { title: "Oficiální návod k Microsoft 365 Copilot", url: "https://support.microsoft.com/cs-cz/microsoft-365-copilot/use-branded-templates-in-the-microsoft-365-copilot-app" }
         ]
     },
     m_copilot_6: {
@@ -113,7 +113,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft 365 Copilot", url: "https://support.microsoft.com/cs-cz/copilot" }
+            { title: "Oficiální návod k Microsoft 365 Copilot", url: "https://support.microsoft.com/cs-cz/microsoft-365-copilot/write-a-great-prompt-in-microsoft-365-copilot" }
         ]
     },
     m_copilot_7: {
@@ -126,7 +126,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft 365 Copilot", url: "https://support.microsoft.com/cs-cz/copilot" }
+            { title: "Oficiální návod k Microsoft 365 Copilot", url: "https://support.microsoft.com/cs-cz/microsoft-365-copilot/get-started-with-analyst-in-microsoft-365-copilot" }
         ]
     },
     m_copilot_8: {
@@ -139,7 +139,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft 365 Copilot", url: "https://support.microsoft.com/cs-cz/copilot" }
+            { title: "Oficiální návod k Microsoft 365 Copilot", url: "https://support.microsoft.com/cs-cz/microsoft-365-copilot/how-web-search-works-in-microsoft-365-copilot-chat-and-agents" }
         ]
     },
     m_copilot_9: {
@@ -152,7 +152,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft 365 Copilot", url: "https://support.microsoft.com/cs-cz/copilot" }
+            { title: "Oficiální návod k Microsoft 365 Copilot", url: "https://support.microsoft.com/cs-cz/microsoft-365-copilot/get-started-with-agents-in-the-microsoft-365-copilot-app" }
         ]
     },
     m_copilot_10: {
@@ -165,7 +165,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft 365 Copilot", url: "https://support.microsoft.com/cs-cz/copilot" }
+            { title: "Oficiální návod k Microsoft 365 Copilot", url: "https://support.microsoft.com/cs-cz/microsoft-365-copilot/create-content-using-microsoft-365-copilot-chat" }
         ]
     },
 
@@ -185,7 +185,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft OneDrive", url: "https://support.microsoft.com/cs-cz/onedrive" }
+            { title: "Oficiální návod k Microsoft OneDrive", url: "https://support.microsoft.com/cs-cz/onedrive/upload-and-save-files-and-folders-to-onedrive" }
         ]
     },
     m_onedrive_1: {
@@ -198,7 +198,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft OneDrive", url: "https://support.microsoft.com/cs-cz/onedrive" }
+            { title: "Oficiální návod k Microsoft OneDrive", url: "https://support.microsoft.com/cs-cz/onedrive/find-lost-or-missing-files-in-onedrive" }
         ]
     },
     m_onedrive_2: {
@@ -211,7 +211,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft OneDrive", url: "https://support.microsoft.com/cs-cz/onedrive" }
+            { title: "Oficiální návod k Microsoft OneDrive", url: "https://support.microsoft.com/cs-cz/onedrive/share-files-and-folders-in-microsoft-onedrive" }
         ]
     },
     m_onedrive_3: {
@@ -224,7 +224,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft OneDrive", url: "https://support.microsoft.com/cs-cz/onedrive" }
+            { title: "Oficiální návod k Microsoft OneDrive", url: "https://support.microsoft.com/cs-cz/onedrive/create-a-new-shared-library-from-onedrive-for-work-or-school" }
         ]
     },
     m_onedrive_4: {
@@ -237,7 +237,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft OneDrive", url: "https://support.microsoft.com/cs-cz/onedrive" }
+            { title: "Oficiální návod k Microsoft OneDrive", url: "https://support.microsoft.com/cs-cz/onedrive/restore-a-previous-version-of-a-file-stored-in-onedrive" }
         ]
     },
     m_onedrive_5: {
@@ -250,7 +250,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft OneDrive", url: "https://support.microsoft.com/cs-cz/onedrive" }
+            { title: "Oficiální návod k Microsoft OneDrive", url: "https://support.microsoft.com/cs-cz/onedrive/upload-and-save-files-and-folders-to-onedrive" }
         ]
     },
 
@@ -270,7 +270,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams" }
+            { title: "Oficiální návod k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams/notifications-settings/manage-notifications-in-microsoft-teams" }
         ]
     },
     m_teams_1: {
@@ -283,7 +283,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams" }
+            { title: "Oficiální návod k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/powerpoint/present-from-powerpoint-live-in-microsoft-teams" }
         ]
     },
     m_teams_2: {
@@ -296,7 +296,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams" }
+            { title: "Oficiální návod k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams/meetings/schedule-a-meeting-in-microsoft-teams" }
         ]
     },
     m_teams_3: {
@@ -309,7 +309,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams" }
+            { title: "Oficiální návod k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams/meetings/tips-for-producing-large-meetings-and-events-in-microsoft-teams" }
         ]
     },
     m_teams_4: {
@@ -322,7 +322,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams" }
+            { title: "Oficiální návod k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams/teams-channels/follow-threads-in-microsoft-teams" }
         ]
     },
     m_teams_5: {
@@ -335,7 +335,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams" }
+            { title: "Oficiální návod k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams/chat/edit-or-delete-a-sent-message-in-microsoft-teams" }
         ]
     },
     m_teams_6: {
@@ -348,7 +348,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams" }
+            { title: "Oficiální návod k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams/chat/search-for-messages-and-more-in-microsoft-teams" }
         ]
     },
     m_teams_7: {
@@ -361,7 +361,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams" }
+            { title: "Oficiální návod k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams/chat/pin-a-chat-message-to-the-top-of-a-chat-in-microsoft-teams" }
         ]
     },
     m_teams_8: {
@@ -374,7 +374,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams" }
+            { title: "Oficiální návod k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams/files/share-files-in-microsoft-teams" }
         ]
     },
     m_teams_9: {
@@ -387,7 +387,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams" }
+            { title: "Oficiální návod k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams/notifications-settings/manage-notifications-in-microsoft-teams" }
         ]
     },
     m_teams_10: {
@@ -400,7 +400,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams" }
+            { title: "Oficiální návod k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams/meetings/join-a-meeting-in-microsoft-teams" }
         ]
     },
     m_teams_11: {
@@ -413,7 +413,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams" }
+            { title: "Oficiální návod k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams/meetings/start-stop-and-find-meeting-recordings-in-microsoft-teams" }
         ]
     },
     m_teams_12: {
@@ -426,7 +426,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams" }
+            { title: "Oficiální návod k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams/meetings/manage-breakout-rooms-in-microsoft-teams" }
         ]
     },
     m_teams_13: {
@@ -439,7 +439,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams" }
+            { title: "Oficiální návod k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams/teams-channels/manage-team-settings-and-permissions-in-microsoft-teams" }
         ]
     },
     m_teams_14: {
@@ -452,7 +452,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams" }
+            { title: "Oficiální návod k Microsoft Teams", url: "https://support.microsoft.com/cs-cz/teams/meetings/use-meeting-controls-in-microsoft-teams" }
         ]
     },
 
@@ -472,7 +472,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook" }
+            { title: "Oficiální návod k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook/mail/how-to-set-up-out-of-office-automatic-replies-in-outlook" }
         ]
     },
     m_outlook_1: {
@@ -485,7 +485,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook" }
+            { title: "Oficiální návod k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook/mail/manage-email-messages-by-using-rules-in-outlook" }
         ]
     },
     m_outlook_2: {
@@ -498,7 +498,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook" }
+            { title: "Oficiální návod k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook/calendar/introduction-to-the-outlook-calendar" }
         ]
     },
     m_outlook_3: {
@@ -511,7 +511,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook" }
+            { title: "Oficiální návod k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook/create-email-templates-in-outlook" }
         ]
     },
     m_outlook_4: {
@@ -524,7 +524,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook" }
+            { title: "Oficiální návod k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook/mail/add-pictures-or-attach-files-to-emails-in-outlook" }
         ]
     },
     m_outlook_5: {
@@ -537,7 +537,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook" }
+            { title: "Oficiální návod k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook/mail/create-and-assign-color-categories-in-outlook" }
         ]
     },
     m_outlook_6: {
@@ -550,7 +550,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook" }
+            { title: "Oficiální návod k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook/getstarted/how-to-search-in-outlook" }
         ]
     },
     m_outlook_7: {
@@ -563,7 +563,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook" }
+            { title: "Oficiální návod k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook/create-stationery-for-email-messages" }
         ]
     },
     m_outlook_8: {
@@ -576,7 +576,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook" }
+            { title: "Oficiální návod k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook/calendar/introduction-to-the-outlook-calendar" }
         ]
     },
     m_outlook_9: {
@@ -589,7 +589,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook" }
+            { title: "Oficiální návod k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook/create-email-templates-in-outlook" }
         ]
     },
     m_outlook_10: {
@@ -602,7 +602,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook" }
+            { title: "Oficiální návod k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/accessibility/outlook/dictate-your-emails-in-outlook" }
         ]
     },
     m_outlook_11: {
@@ -615,7 +615,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook" }
+            { title: "Oficiální návod k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook/use-outlook-s-built-in-search-filters" }
         ]
     },
     m_outlook_12: {
@@ -628,7 +628,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook" }
+            { title: "Oficiální návod k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook/calendar/schedule-a-meeting-or-event-in-outlook" }
         ]
     },
     m_outlook_13: {
@@ -641,7 +641,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook" }
+            { title: "Oficiální návod k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook/training/share-your-calendar-in-outlook" }
         ]
     },
     m_outlook_14: {
@@ -654,7 +654,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook" }
+            { title: "Oficiální návod k Microsoft Outlook", url: "https://support.microsoft.com/cs-cz/outlook/mail/archive-in-outlook-for-windows" }
         ]
     },
 
@@ -674,7 +674,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft OneNote", url: "https://support.microsoft.com/cs-cz/onenote" }
+            { title: "Oficiální návod k Microsoft OneNote", url: "https://support.microsoft.com/cs-cz/onenote/onenote-help-and-learning/start-using-onenote" }
         ]
     },
     m_onenote_1: {
@@ -687,7 +687,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft OneNote", url: "https://support.microsoft.com/cs-cz/onenote" }
+            { title: "Oficiální návod k Microsoft OneNote", url: "https://support.microsoft.com/cs-cz/onenote/onenote-help-and-learning/insert-a-table" }
         ]
     },
     m_onenote_2: {
@@ -700,7 +700,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft OneNote", url: "https://support.microsoft.com/cs-cz/onenote" }
+            { title: "Oficiální návod k Microsoft OneNote", url: "https://support.microsoft.com/cs-cz/onenote/onenote-help-and-learning/search-notes-in-onenote" }
         ]
     },
     m_onenote_3: {
@@ -713,7 +713,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft OneNote", url: "https://support.microsoft.com/cs-cz/onenote" }
+            { title: "Oficiální návod k Microsoft OneNote", url: "https://support.microsoft.com/cs-cz/onenote/onenote-help-and-learning/format-notes-in-onenote" }
         ]
     },
     m_onenote_4: {
@@ -726,7 +726,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft OneNote", url: "https://support.microsoft.com/cs-cz/onenote" }
+            { title: "Oficiální návod k Microsoft OneNote", url: "https://support.microsoft.com/cs-cz/onenote/onenote-help-and-learning/create-a-new-section" }
         ]
     },
     m_onenote_5: {
@@ -739,7 +739,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft OneNote", url: "https://support.microsoft.com/cs-cz/onenote" }
+            { title: "Oficiální návod k Microsoft OneNote", url: "https://support.microsoft.com/cs-cz/onenote/onenote-help-and-learning/insert-or-attach-files-to-notes" }
         ]
     },
     m_onenote_6: {
@@ -752,7 +752,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft OneNote", url: "https://support.microsoft.com/cs-cz/onenote" }
+            { title: "Oficiální návod k Microsoft OneNote", url: "https://support.microsoft.com/cs-cz/onenote/onenote-help-and-learning/how-to-share-a-onenote-notebook" }
         ]
     },
     m_onenote_7: {
@@ -765,7 +765,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft OneNote", url: "https://support.microsoft.com/cs-cz/onenote" }
+            { title: "Oficiální návod k Microsoft OneNote", url: "https://support.microsoft.com/cs-cz/onenote/apply-a-onenote-template-to-a-page" }
         ]
     },
     m_onenote_8: {
@@ -778,7 +778,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft OneNote", url: "https://support.microsoft.com/cs-cz/onenote" }
+            { title: "Oficiální návod k Microsoft OneNote", url: "https://support.microsoft.com/cs-cz/onenote/onenote-help-and-learning/create-outlook-tasks-in-onenote" }
         ]
     },
     m_onenote_9: {
@@ -791,7 +791,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft OneNote", url: "https://support.microsoft.com/cs-cz/onenote" }
+            { title: "Oficiální návod k Microsoft OneNote", url: "https://support.microsoft.com/cs-cz/teams/apps-service/add-a-onenote-notebook-in-microsoft-teams" }
         ]
     },
     m_onenote_10: {
@@ -804,7 +804,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft OneNote", url: "https://support.microsoft.com/cs-cz/onenote" }
+            { title: "Oficiální návod k Microsoft OneNote", url: "https://support.microsoft.com/cs-cz/teams/apps-service/add-a-onenote-notebook-in-microsoft-teams" }
         ]
     },
 
@@ -824,7 +824,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Forms", url: "https://support.microsoft.com/cs-cz/forms" }
+            { title: "Oficiální návod k Microsoft Forms", url: "https://support.microsoft.com/cs-cz/forms/welcome-to-copilot-in-forms" }
         ]
     },
     m_forms_1: {
@@ -837,7 +837,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Forms", url: "https://support.microsoft.com/cs-cz/forms" }
+            { title: "Oficiální návod k Microsoft Forms", url: "https://support.microsoft.com/cs-cz/forms/create-a-quiz-with-microsoft-forms" }
         ]
     },
     m_forms_2: {
@@ -850,7 +850,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Forms", url: "https://support.microsoft.com/cs-cz/forms" }
+            { title: "Oficiální návod k Microsoft Forms", url: "https://support.microsoft.com/cs-cz/forms/send-a-form-and-collect-responses" }
         ]
     },
     m_forms_3: {
@@ -863,7 +863,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Forms", url: "https://support.microsoft.com/cs-cz/forms" }
+            { title: "Oficiální návod k Microsoft Forms", url: "https://support.microsoft.com/cs-cz/forms/send-a-form-and-collect-responses" }
         ]
     },
 
@@ -883,7 +883,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft To Do", url: "https://support.microsoft.com/cs-cz/todo" }
+            { title: "Oficiální návod k Microsoft To Do", url: "https://support.microsoft.com/cs-cz/todo" }
         ]
     },
     m_todo_1: {
@@ -896,7 +896,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft To Do", url: "https://support.microsoft.com/cs-cz/todo" }
+            { title: "Oficiální návod k Microsoft To Do", url: "https://support.microsoft.com/cs-cz/todo" }
         ]
     },
     m_todo_2: {
@@ -909,7 +909,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft To Do", url: "https://support.microsoft.com/cs-cz/todo" }
+            { title: "Oficiální návod k Microsoft To Do", url: "https://support.microsoft.com/cs-cz/todo" }
         ]
     },
     m_todo_3: {
@@ -922,7 +922,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft To Do", url: "https://support.microsoft.com/cs-cz/todo" }
+            { title: "Oficiální návod k Microsoft To Do", url: "https://support.microsoft.com/cs-cz/todo" }
         ]
     },
     m_todo_4: {
@@ -935,7 +935,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft To Do", url: "https://support.microsoft.com/cs-cz/todo" }
+            { title: "Oficiální návod k Microsoft To Do", url: "https://support.microsoft.com/cs-cz/todo" }
         ]
     },
     m_todo_5: {
@@ -948,7 +948,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft To Do", url: "https://support.microsoft.com/cs-cz/todo" }
+            { title: "Oficiální návod k Microsoft To Do", url: "https://support.microsoft.com/cs-cz/todo" }
         ]
     },
     m_todo_6: {
@@ -961,7 +961,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft To Do", url: "https://support.microsoft.com/cs-cz/todo" }
+            { title: "Oficiální návod k Microsoft To Do", url: "https://support.microsoft.com/cs-cz/todo" }
         ]
     },
     m_todo_7: {
@@ -974,7 +974,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft To Do", url: "https://support.microsoft.com/cs-cz/todo" }
+            { title: "Oficiální návod k Microsoft To Do", url: "https://support.microsoft.com/cs-cz/todo" }
         ]
     },
 
@@ -994,7 +994,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Planner", url: "https://support.microsoft.com/cs-cz/planner" }
+            { title: "Oficiální návod k Microsoft Planner", url: "https://support.microsoft.com/cs-cz/planner/training/build-your-plan-in-microsoft-planner" }
         ]
     },
     m_planner_1: {
@@ -1007,7 +1007,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Planner", url: "https://support.microsoft.com/cs-cz/planner" }
+            { title: "Oficiální návod k Microsoft Planner", url: "https://support.microsoft.com/cs-cz/outlook/training/set-categories-flags-or-reminders" }
         ]
     },
     m_planner_2: {
@@ -1020,7 +1020,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Planner", url: "https://support.microsoft.com/cs-cz/planner" }
+            { title: "Oficiální návod k Microsoft Planner", url: "https://support.microsoft.com/cs-cz/planner/recurring-tasks-in-planner" }
         ]
     },
     m_planner_3: {
@@ -1033,7 +1033,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Planner", url: "https://support.microsoft.com/cs-cz/planner" }
+            { title: "Oficiální návod k Microsoft Planner", url: "https://support.microsoft.com/cs-cz/planner" }
         ]
     },
     m_planner_4: {
@@ -1046,7 +1046,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Planner", url: "https://support.microsoft.com/cs-cz/planner" }
+            { title: "Oficiální návod k Microsoft Planner", url: "https://support.microsoft.com/cs-cz/planner/attach-files-photos-or-links-to-a-task" }
         ]
     },
     m_planner_5: {
@@ -1059,7 +1059,7 @@ window.MISSION_GUIDES = {
         ],
         videos: [],
         links: [
-            { title: "Oficiální nápověda k Microsoft Planner", url: "https://support.microsoft.com/cs-cz/planner" }
+            { title: "Oficiální návod k Microsoft Planner", url: "https://support.microsoft.com/cs-cz/teams/platform/create-a-task-from-a-teams-message" }
         ]
     }
 };

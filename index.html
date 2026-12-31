@@ -4,7 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>M365 EduAréna</title>
-    <link rel="stylesheet" href="main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css?v=11">
 </head>
 <body>
 
@@ -57,7 +60,7 @@
 
                     <!-- Volný trénink (Otevřený Sandbox s nápovědou na najetí myši) -->
                     <article class="game-card" id="card-start-freesandbox">
-                        <div class="game-card-image placeholder-box" style="background: #fff url('education.png') center / contain no-repeat;">
+                        <div class="game-card-image placeholder-box" style="background: #070B19 url('card_training.jpg?v=10') center / cover no-repeat;">
 							<span></span>
 						</div>
                         <div class="game-card-body">
@@ -107,6 +110,9 @@
                             ❤️ Pokusy: <strong id="sandbox-lives">3 / 3</strong>
                         </div>
                         <button id="btn-abort-sandbox" class="btn btn-danger btn-sm">Vzdat misi</button>
+                    </div>
+                    <div id="sandbox-timer-track" class="sandbox-timer-track hidden" aria-hidden="true">
+                        <div id="sandbox-timer-bar" class="sandbox-timer-bar"></div>
                     </div>
                 </div>
 
@@ -222,12 +228,37 @@
         </div>
     </div>
 
+    <!-- MODÁLNÍ OKNO: UPOZORNĚNÍ K UKONČENÍ APLIKACE TO DO -->
+    <div id="modal-todo-notice" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="todo-notice-title">
+        <div class="modal-card">
+            <div class="modal-card-header todo-notice-header">
+                <span class="modal-badge">⚠️ Upozornění</span>
+                <span>Microsoft To Do → Planner</span>
+            </div>
+            <div class="modal-card-body">
+                <h2 id="todo-notice-title" class="question-title">Aplikace To Do bude ukončena k 30. 6. 2027</h2>
+                <div class="todo-notice-box">
+                    Aplikace Microsoft To Do bude ukončena k <strong>30. 6. 2027</strong>, a proto je doporučeno se místo To Do naučit <strong>Microsoft Planner</strong>.
+                </div>
+                <a class="guide-resource-link" href="https://support.microsoft.com/cs-cz/planner/to-do-to-planner" target="_blank" rel="noopener noreferrer">
+                    <span>📖 Oficiální informace Microsoft (přechod z To Do na Planner)</span>
+                    <small>Otevřít odkaz ↗</small>
+                </a>
+                <p class="todo-notice-question">Chceš přesto pokračovat do učení aplikace <strong>To Do</strong>, nebo rovnou přepnout na učení <strong>Planneru</strong>?</p>
+            </div>
+            <div class="modal-card-footer">
+                <button type="button" id="btn-todo-continue" class="btn btn-outline">Přesto přejít na To Do</button>
+                <button type="button" id="btn-todo-switch-planner" class="btn btn-primary">Přepnout na učení Planneru</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Plovoucí notifikace (Toast) -->
     <div id="sandbox-toast" class="sandbox-toast hidden"></div>
 
     <!-- NAČTENÍ SKRIPTŮ -->
-    <script src="missions-data.js"></script>
-    <script src="mission-guides-data.js"></script>
+    <script src="missions-data.js?v=10"></script>
+    <script src="mission-guides-data.js?v=4"></script>
     <script src="teams.js"></script>
     <script src="outlook.js"></script>
     <script src="onedrive.js"></script>
@@ -236,11 +267,11 @@
     <script src="forms.js"></script>
     <script src="todo.js"></script>
     <script src="planner.js"></script>
-    <script src="game-registry.js"></script>
-    <script src="riskuj.js"></script>
-    <script src="kolo_stesti.js"></script>
-<script src="jednoruky_bandita.js"></script>
-<script src="utec_z_prace.js"></script>
-    <script src="app.js"></script>
+    <script src="game-registry.js?v=4"></script>
+    <script src="riskuj.js?v=4"></script>
+    <script src="kolo_stesti.js?v=8"></script>
+<script src="jednoruky_bandita.js?v=4"></script>
+<script src="utec_z_prace.js?v=4"></script>
+    <script src="app.js?v=9"></script>
 </body>
 </html>

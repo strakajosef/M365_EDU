@@ -24,7 +24,7 @@
             buttonText: "Spustit soutěž Riskuj!",
             imageText: "IKONA HRY: M365 RISKUJ!<br>",
             imageStyle: "background: linear-gradient(135deg, #0078D4, #464EB8);",
-			imageUrl: "riskuj.png"
+			imageUrl: "card_riskuj.jpg"
         },
         mountScreen,
         start,
@@ -40,7 +40,7 @@
         section.className = "screen hidden jeopardy-bg-placeholder";
         section.innerHTML = `
             <div class="jeopardy-header-info">
-                <span>Odehráno polí: <strong data-game-counter>0 / 5</strong></span>
+                <span class="game-counter-wrap">Odehráno polí: <strong data-game-counter>0 / 5</strong><span class="game-progress-dots" data-game-progress></span></span>
                 <span data-level-badge class="difficulty-legend">
                     Zvolená úroveň hráče: <b>0 - Základní</b>
                 </span>
