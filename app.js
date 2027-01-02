@@ -20,6 +20,15 @@ const MODERATOR_IMAGES = {
     no: "moderator_no.png"
 };
 
+const SANDBOX_ASSET_VERSION = 20;
+const EXTRA_DYNAMIC_CSS_IDS = [
+    "dynamic-css-teams-embed",
+    "dynamic-css-onedrive-teams",
+    "teams-dynamic-css",
+    "onedrive-teams-css",
+    "tm-embedded-od-css"
+];
+
 const appState = {
     solvedFreeMissionIds: new Set(), // Splněné úkoly volného tréninku (jen pro aktuální relaci)
     userLevel: 0, // 0 = Základní, 1 = Pokročilý, 2 = Specialista, 3 = Expert
@@ -36,12 +45,17 @@ const appState = {
     activeCellBtn: null,
     isFreeTraining: false,
     activeGame: null,
+    activeModuleName: null,
 
     timerInterval: null,
+    finishMissionTimer: null,
+    missionSettled: false,
+    lastSuccessToastAt: 0,
     totalSeconds: 0,
     remainingSeconds: 0,
     remainingLives: 3,
     loadedCssLink: null,
+    extraCssLinks: [],
 
     moderatorResetTimer: null,
     lastModeratorQuote: ""
@@ -163,7 +177,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     dom.btnBackToMenu.addEventListener("click", () => {
         stopSandboxTimer();
+        cleanupSandbox(true);
         appState.isFreeTraining = false;
+        appState.activeMission = null;
+        appState.activeGame = null;
         showScreen("menu");
         setModeratorQuote("menu");
         setModeratorAvatar("norm");
@@ -172,7 +189,9 @@ document.addEventListener("DOMContentLoaded", () => {
     dom.btnAbortSandbox.addEventListener("click", () => {
         if (appState.isFreeTraining) {
             stopSandboxTimer();
+            cleanupSandbox(true);
             appState.isFreeTraining = false;
+            appState.activeMission = null;
             showScreen("menu");
             setModeratorQuote("menu");
             setModeratorAvatar("norm");
@@ -192,7 +211,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     dom.btnEvalToMenu.addEventListener("click", () => {
         dom.modalEvaluation.classList.add("hidden");
+        stopSandboxTimer();
+        cleanupSandbox(true);
         appState.isFreeTraining = false;
+        appState.activeMission = null;
+        appState.activeGame = null;
         showScreen("menu");
         setModeratorQuote("menu");
         setModeratorAvatar("norm");
@@ -201,7 +224,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (dom.btnStartMission) {
         dom.btnStartMission.addEventListener("click", () => {
             if (dom.modalMissionBrief) dom.modalMissionBrief.classList.add("hidden");
-            if (appState.activeMission && !appState.isFreeTraining) {
+            if (appState.activeMission && !appState.isFreeTraining && !appState.missionSettled) {
+                setModeratorQuote("beforeSandbox");
                 startSandboxTimer();
             }
         });
@@ -368,6 +392,8 @@ function updateThemeMode(screenName) {
 
 function showScreen(screenName) {
     if (screenName === "menu") {
+        stopSandboxTimer();
+        cleanupSandbox(true);
         appState.activeGame?.cancel?.();
         dom.modalMissionBrief?.classList.add("hidden");
         dom.modalTodoNotice?.classList.add("hidden");
@@ -522,14 +548,53 @@ function updateGuideModeratorVisibility() {
     }
 }
 
+function cleanupSandbox(removeModuleCss = false) {
+    if (appState.finishMissionTimer) {
+        clearTimeout(appState.finishMissionTimer);
+        appState.finishMissionTimer = null;
+    }
+    appState.missionSettled = false;
+
+    if (appState.activeModuleName) {
+        try {
+            window.SandboxModules[appState.activeModuleName]?.destroy?.();
+        } catch (err) {
+            console.warn("Chyba při úklidu modulu:", appState.activeModuleName, err);
+        }
+        appState.activeModuleName = null;
+    }
+
+    EXTRA_DYNAMIC_CSS_IDS.forEach(id => {
+        document.getElementById(id)?.remove();
+    });
+    if (Array.isArray(appState.extraCssLinks)) {
+        appState.extraCssLinks.forEach(el => el?.remove?.());
+        appState.extraCssLinks = [];
+    }
+
+    if (removeModuleCss && appState.loadedCssLink) {
+        appState.loadedCssLink.remove();
+        appState.loadedCssLink = null;
+    }
+
+    if (dom.sandboxViewport && dom.sandboxViewport.parentNode) {
+        const freshViewport = dom.sandboxViewport.cloneNode(false);
+        dom.sandboxViewport.replaceWith(freshViewport);
+        dom.sandboxViewport = freshViewport;
+    }
+}
+
 function loadModuleStylesheet(appModuleName) {
     if (appState.loadedCssLink) {
         appState.loadedCssLink.remove();
         appState.loadedCssLink = null;
     }
+    EXTRA_DYNAMIC_CSS_IDS.forEach(id => {
+        document.getElementById(id)?.remove();
+    });
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = `${appModuleName}.css`;
+    link.href = `${appModuleName}.css?v=${SANDBOX_ASSET_VERSION}`;
     link.id = `dynamic-css-${appModuleName}`;
     document.head.appendChild(link);
     appState.loadedCssLink = link;
@@ -593,11 +658,15 @@ function launchMission(mission, points) {
 // ============================================================================
 function openSandboxMission(mission) {
     stopSandboxTimer();
-    setModeratorQuote("beforeSandbox");
+    cleanupSandbox(false);
+    appState.missionSettled = false;
+    appState.lastSuccessToastAt = 0;
     const startModule = mission.startModule || mission.appModule;
     loadModuleStylesheet(startModule);
     showScreen("sandbox");
     setModeratorAvatar("norm");
+    if (dom.speechBubble) dom.speechBubble.classList.remove("hint-active");
+    if (dom.moderatorText) dom.moderatorText.textContent = "Přečti si zadání mise a až budeš připraven(a), klikni na „Jdu na to!“.";
 
     const diffName = GAME_DATA.config.difficulties[mission.difficulty]?.name || "Úkol";
     dom.sandboxAppBadge.textContent = `${mission.appModule.toUpperCase()} (${mission.difficulty}-${diffName})`;
@@ -633,7 +702,9 @@ function openSandboxMission(mission) {
         dom.briefTimeLimit.textContent = `${timeLimit} s`;
         dom.briefLives.textContent = `${lives}`;
         dom.modalMissionBrief.classList.remove("hidden");
+        setTimeout(() => dom.btnStartMission?.focus(), 0);
     } else {
+        setModeratorQuote("beforeSandbox");
         startSandboxTimer();
     }
 }
@@ -644,12 +715,16 @@ function startFreeSandbox(appModuleName, selectedMissionId = null) {
     );
     if (!appMissions.length) return;
 
+    stopSandboxTimer();
+    cleanupSandbox(false);
+
     const activeMission = appMissions.find(m => m.id === selectedMissionId) || appMissions[0];
     const startModule = activeMission.startModule || appModuleName;
 
     appState.isFreeTraining = true;
     appState.activeGame = null;
     appState.activeMission = activeMission;
+    appState.lastSuccessToastAt = 0;
     loadModuleStylesheet(startModule);
     showScreen("sandbox");
 
@@ -693,8 +768,22 @@ function startFreeSandbox(appModuleName, selectedMissionId = null) {
 }
 
 function mountSandboxModule(appModuleName, mission) {
+    if (appState.activeModuleName) {
+        try {
+            window.SandboxModules[appState.activeModuleName]?.destroy?.();
+        } catch (err) {
+            console.warn("Chyba při úklidu modulu:", appState.activeModuleName, err);
+        }
+    }
+    if (dom.sandboxViewport && dom.sandboxViewport.parentNode) {
+        const freshViewport = dom.sandboxViewport.cloneNode(false);
+        dom.sandboxViewport.replaceWith(freshViewport);
+        dom.sandboxViewport = freshViewport;
+    }
+
     const moduleObj = window.SandboxModules[appModuleName];
     if (moduleObj && typeof moduleObj.init === "function") {
+        appState.activeModuleName = appModuleName;
         moduleObj.init(dom.sandboxViewport, mission, {
             onAction: (actionPayload) => verifySandboxAction(actionPayload),
             onNavigate: (nextModule) => {
@@ -709,17 +798,29 @@ function mountSandboxModule(appModuleName, mission) {
                     handleSandboxMistake(reasonText);
                 }
             },
-            onInfo: (infoText) => showSandboxToast(infoText, "#0078D4"),
-            isMissionSolved: (missionId) => appState.solvedFreeMissionIds.has(missionId)
+            onInfo: (infoText) => {
+                if (Date.now() - appState.lastSuccessToastAt < 800) return;
+                showSandboxToast(infoText, "#0078D4");
+            },
+            isMissionSolved: (missionId) => appState.solvedFreeMissionIds.has(missionId),
+            isFreeMode: () => appState.isFreeTraining
         });
     } else {
+        appState.activeModuleName = null;
         console.error("Modul nenalezen:", appModuleName);
     }
 }
 
+function isBriefModalVisible() {
+    return !!(dom.modalMissionBrief && !dom.modalMissionBrief.classList.contains("hidden"));
+}
+
 function verifySandboxAction(payload) {
     const cond = appState.activeMission?.targetCondition;
-    if (!cond) return;
+    if (!cond) return false;
+    if (!appState.isFreeTraining && (appState.missionSettled || isBriefModalVisible())) {
+        return false;
+    }
 
     let isMatch = true;
     for (const key of Object.keys(cond)) {
@@ -733,6 +834,7 @@ function verifySandboxAction(payload) {
     }
 
     if (isMatch) {
+        appState.lastSuccessToastAt = Date.now();
         if (appState.isFreeTraining) {
             appState.solvedFreeMissionIds.add(appState.activeMission.id);
             setModeratorQuote("correctAnswer");
@@ -741,10 +843,15 @@ function verifySandboxAction(payload) {
         } else {
             finishSandboxMission(true, `🎉 Mise splněna v čase! Získáváš +${appState.activePoints} bodů.`);
         }
+        return true;
     }
+    return false;
 }
 
 function handleSandboxMistake(reasonText) {
+    if (!appState.isFreeTraining && (appState.missionSettled || isBriefModalVisible())) {
+        return;
+    }
     appState.remainingLives--;
     updateSandboxMetricsUI();
     setModeratorQuote("sandboxMistake");
@@ -797,7 +904,13 @@ function updateSandboxMetricsUI() {
 }
 
 function finishSandboxMission(isSuccess, message) {
+    if (appState.missionSettled) return;
+    appState.missionSettled = true;
     stopSandboxTimer();
+    if (appState.finishMissionTimer) {
+        clearTimeout(appState.finishMissionTimer);
+        appState.finishMissionTimer = null;
+    }
     showSandboxToast(message, isSuccess ? "#10B981" : "#EF4444");
 
     if (isSuccess) {
@@ -815,7 +928,8 @@ function finishSandboxMission(isSuccess, message) {
     appState.answeredCount++;
     updateCounterUI();
 
-    setTimeout(() => {
+    appState.finishMissionTimer = setTimeout(() => {
+        appState.finishMissionTimer = null;
         // Udržet happy/no postavičku po zbytek 5vteřinového intervalu
         if (dom.moderatorHoverBadge) dom.moderatorHoverBadge.classList.add("hidden");
         if (dom.moderatorAvatarBox) dom.moderatorAvatarBox.classList.remove("has-hint");
@@ -855,10 +969,13 @@ function startLearningMode() {
 }
 
 function openLearningMission(missionId) {
+    stopSandboxTimer();
+    cleanupSandbox(false);
     const mission = appState.learningMissions.find(m => m.id === missionId) || appState.learningMissions[0];
     const startModule = mission.startModule || mission.appModule;
 
     appState.activeMission = mission;
+    appState.lastSuccessToastAt = 0;
     loadModuleStylesheet(startModule);
     showScreen("sandbox");
 

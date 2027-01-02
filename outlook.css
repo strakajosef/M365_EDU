@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  * PIXEL-PERFECT STYL MODULU MICROSOFT OUTLOOK (outlook.css)
- * Klasický desktopový vzhled (Fluent / Office 365 Desktop UI)
+ * Klasický desktopový vzhled (Fluent / Microsoft 365 Desktop UI)
  * ============================================================================
  */
 
@@ -25,49 +25,97 @@
     box-sizing: border-box;
 }
 
+.ol-app input,
+.ol-app textarea,
+.ol-app select {
+    font-family: inherit;
+    user-select: text;
+}
+
+.ol-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.ol-ico svg {
+    display: block;
+}
+
 /* --- 1. HORNÍ MODRÁ LIŠTA OKNA (TITLEBAR) --- */
 .ol-titlebar {
     height: 40px;
     background-color: #0078d4;
+    background-image:
+        radial-gradient(ellipse 260px 60px at 88% 10%, rgba(255, 255, 255, 0.14), transparent 70%),
+        radial-gradient(ellipse 180px 44px at 96% 85%, rgba(0, 69, 120, 0.25), transparent 70%);
     color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 12px;
+    padding: 0 10px 0 12px;
     flex-shrink: 0;
 }
+
 .ol-titlebar-left {
     display: flex;
     align-items: center;
-    gap: 14px;
-    min-width: 180px;
+    gap: 10px;
+    min-width: 190px;
+    font-size: 12px;
+    white-space: nowrap;
 }
+
+.ol-titlebar-title {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.95);
+    max-width: 42vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .ol-qaccess-icon {
     opacity: 0.9;
     cursor: pointer;
-    font-size: 13px;
+    width: 24px;
+    height: 24px;
+    border-radius: 3px;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    padding: 0;
 }
-.ol-qaccess-icon:hover { opacity: 1; }
+
+.ol-qaccess-icon:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.15);
+}
 
 .ol-search-box {
-    width: 420px;
-    max-width: 38vw;
+    width: 440px;
+    max-width: 40vw;
     height: 28px;
-    background-color: #cde6f7;
+    background-color: #c7e0f4;
     border-radius: 4px;
-    padding: 0 10px;
+    padding: 0 8px 0 10px;
     display: flex;
     align-items: center;
     gap: 8px;
     color: #004578;
-    transition: background 0.15s;
+    transition: background 0.15s, box-shadow 0.15s;
 }
+
 .ol-search-box:focus-within {
     background-color: #ffffff;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
 }
+
 .ol-search-box input {
     border: none;
     background: transparent;
@@ -76,33 +124,79 @@
     font-size: 12px;
     color: #201f1e;
 }
-.ol-search-box input::placeholder { color: #005a9e; }
+
+.ol-search-box input::placeholder {
+    color: #005a9e;
+}
+
+.ol-search-clear {
+    border: none;
+    background: transparent;
+    color: #605e5c;
+    cursor: pointer;
+    font-size: 12px;
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ol-search-clear:hover {
+    background: #edebe9;
+    color: #201f1e;
+}
 
 .ol-titlebar-right {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 8px;
 }
+
 .ol-avatar-top {
     width: 26px;
     height: 26px;
     border-radius: 50%;
     background: #004578;
     color: #fff;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(255,255,255,0.75);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    cursor: pointer;
 }
+
 .ol-win-controls {
     display: flex;
     align-items: center;
-    gap: 14px;
     margin-left: 6px;
+}
+
+.ol-win-btn {
+    width: 34px;
+    height: 28px;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
     font-size: 12px;
-    opacity: 0.9;
+    opacity: 0.92;
+}
+
+.ol-win-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+    opacity: 1;
+}
+
+.ol-win-btn.close:hover {
+    background: #e81123;
 }
 
 /* --- 2. ŘÁDEK HLAVNÍHO MENU (Soubor | Domů | Posílání a příjem...) --- */
@@ -116,12 +210,14 @@
     border-bottom: 1px solid #edebe9;
     flex-shrink: 0;
 }
+
 .ol-menubar-left {
     display: flex;
     align-items: center;
     height: 100%;
     gap: 2px;
 }
+
 .ol-menu-item {
     padding: 0 10px;
     height: 100%;
@@ -131,27 +227,56 @@
     color: #323130;
     font-size: 12px;
     border-bottom: 2px solid transparent;
+    white-space: nowrap;
 }
-.ol-menu-item:hover { background-color: #f3f2f1; }
+
+.ol-menu-item:hover {
+    background-color: #f3f2f1;
+}
+
 .ol-menu-item.active {
     color: #0078d4;
     font-weight: 600;
     border-bottom-color: #0078d4;
 }
+
 .ol-menu-item.file-btn {
     color: #323130;
     font-weight: 400;
+    padding: 0 12px;
 }
+
 .ol-menu-item.file-btn:hover {
     color: #0078d4;
+    background-color: #eff6fc;
 }
+
+.ol-tellme-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: 14px;
+    color: #605e5c;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.ol-tellme-inline:hover {
+    background: #f3f2f1;
+    color: #201f1e;
+}
+
 .ol-menubar-right {
     display: flex;
     align-items: center;
     gap: 12px;
     font-size: 11.5px;
     color: #323130;
+    white-space: nowrap;
 }
+
 .ol-toggle-switch {
     width: 32px;
     height: 16px;
@@ -160,8 +285,11 @@
     position: relative;
     display: inline-block;
     vertical-align: middle;
-    margin-left: 4px;
+    margin-left: 5px;
+    cursor: pointer;
+    background: #ffffff;
 }
+
 .ol-toggle-switch::after {
     content: '';
     width: 10px;
@@ -170,8 +298,10 @@
     border-radius: 50%;
     position: absolute;
     top: 2px;
-    left: 3px;
+    left: 2px;
+    transition: left 0.15s;
 }
+
 .ol-copilot-pill {
     border: 1px solid #d2d0ce;
     border-radius: 4px;
@@ -182,38 +312,54 @@
     gap: 5px;
     font-size: 11.5px;
     cursor: pointer;
+    color: #201f1e;
+}
+
+.ol-copilot-pill:hover {
+    background: #f3f2f1;
+    border-color: #c8c6c4;
 }
 
 /* --- 3. PÁS KARET (CLASSIC RIBBON) --- */
 .ol-ribbon {
-    height: 82px;
+    height: 84px;
     background-color: #ffffff;
     border-bottom: 1px solid #d2d0ce;
-    padding: 4px 10px 2px;
+    padding: 4px 8px 2px;
     display: flex;
     align-items: stretch;
-    gap: 4px;
+    gap: 2px;
     flex-shrink: 0;
     overflow-x: auto;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    overflow-y: visible;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    position: relative;
+    z-index: 20;
 }
+
 .ol-rgroup {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 0 8px 0 4px;
+    padding: 0 7px 0 5px;
     border-right: 1px solid #edebe9;
+    flex-shrink: 0;
 }
-.ol-rgroup:last-child { border-right: none; }
+
+.ol-rgroup:last-child {
+    border-right: none;
+}
+
 .ol-rgroup-content {
     display: flex;
     align-items: center;
     gap: 2px;
     flex: 1;
 }
+
 .ol-rgroup-title {
     text-align: center;
-    font-size: 10.5px;
+    font-size: 10px;
     color: #605e5c;
     padding-top: 1px;
     white-space: nowrap;
@@ -225,25 +371,53 @@
     border: 1px solid transparent;
     border-radius: 3px;
     padding: 3px 6px;
-    min-width: 48px;
-    height: 58px;
+    min-width: 46px;
+    height: 60px;
     cursor: pointer;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
+    gap: 2px;
     color: #323130;
-    font-size: 11px;
+    font-size: 10.5px;
     line-height: 1.15;
     text-align: center;
+    white-space: nowrap;
 }
-.ol-rbtn-lg:hover { background-color: #f3f2f1; border-color: #e1dfdd; }
-.ol-rbtn-lg.active { background-color: #cde6f7; border-color: #0078d4; font-weight: 600; }
+
+.ol-rbtn-lg:hover {
+    background-color: #f3f2f1;
+    border-color: #e1dfdd;
+}
+
+.ol-rbtn-lg.active {
+    background-color: #cde6f7;
+    border-color: #0078d4;
+    font-weight: 600;
+}
+
+.ol-rbtn-lg.is-dictating {
+    background-color: #fde7e9;
+    border-color: #d13438;
+    color: #a4262c;
+    font-weight: 600;
+}
+
 .ol-rbtn-lg svg {
     width: 22px;
     height: 22px;
-    margin-bottom: 3px;
     flex-shrink: 0;
+}
+
+.ol-rbtn-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-bottom: 1px;
+    color: #323130;
 }
 
 /* Sloupec 3 malých tlačítek nad sebou v pásu karet */
@@ -253,6 +427,7 @@
     justify-content: center;
     gap: 1px;
 }
+
 .ol-rbtn-sm {
     background: transparent;
     border: 1px solid transparent;
@@ -266,9 +441,189 @@
     color: #323130;
     font-size: 11px;
     white-space: nowrap;
+    text-align: left;
 }
-.ol-rbtn-sm:hover { background-color: #f3f2f1; border-color: #e1dfdd; }
-.ol-rbtn-sm svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+.ol-rbtn-sm:hover {
+    background-color: #f3f2f1;
+    border-color: #e1dfdd;
+}
+
+.ol-rbtn-sm.active {
+    background-color: #cde6f7;
+    border-color: #0078d4;
+}
+
+.ol-rbtn-sm svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+/* Inline panel formátování textu v okně Nová zpráva (114441.png) */
+.ol-fmt-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    justify-content: center;
+    padding: 0 2px;
+}
+
+.ol-fmt-row {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.ol-fmt-select {
+    height: 21px;
+    font-size: 11px;
+    border: 1px solid #c8c6c4;
+    border-radius: 2px;
+    padding: 0 3px;
+    background: #ffffff;
+    color: #201f1e;
+}
+
+.ol-fmt-btn {
+    min-width: 22px;
+    height: 21px;
+    padding: 0 4px;
+    border: 1px solid transparent;
+    background: transparent;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 11.5px;
+    color: #201f1e;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ol-fmt-btn:hover {
+    background: #f3f2f1;
+    border-color: #e1dfdd;
+}
+
+.ol-fmt-btn.active {
+    background: #cde6f7;
+    border-color: #0078d4;
+}
+
+.ol-fmt-sep {
+    width: 1px;
+    height: 14px;
+    background: #e1dfdd;
+    margin: 0 2px;
+}
+
+/* Aktivační lišta diktování */
+.ol-dictate-bar {
+    background: #eff6fc;
+    border-bottom: 1px solid #c7e0f4;
+    padding: 6px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: #201f1e;
+}
+
+.ol-dictate-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #d13438;
+    animation: olPulse 1.1s infinite ease-in-out;
+}
+
+@keyframes olPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.3); opacity: 0.55; }
+}
+
+/* Čipy příloh v okně Nová zpráva */
+.ol-attach-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px 18px 6px 86px;
+    border-bottom: 1px solid #edebe9;
+    background: #faf9f8;
+}
+
+.ol-attach-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    border: 1px solid #c8c6c4;
+    border-radius: 3px;
+    padding: 3px 8px;
+    font-size: 11.5px;
+    color: #201f1e;
+}
+
+.ol-attach-rm {
+    border: none;
+    background: transparent;
+    color: #605e5c;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 0 2px;
+}
+
+.ol-attach-rm:hover {
+    color: #a4262c;
+}
+
+/* Plovoucí rozbalovací nabídky (Ribbon / List / Bookings / Share) */
+.ol-dropdown {
+    position: fixed;
+    background: #ffffff;
+    border: 1px solid #c8c6c4;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    min-width: 225px;
+    max-width: 320px;
+    padding: 4px 0;
+    z-index: 3200;
+    font-size: 12px;
+    border-radius: 2px;
+}
+
+.ol-dropdown-head {
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #605e5c;
+    border-bottom: 1px solid #edebe9;
+    margin-bottom: 2px;
+}
+
+.ol-dropdown-item {
+    padding: 5px 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    color: #201f1e;
+    position: relative;
+}
+
+.ol-dropdown-item:hover {
+    background: #edebe9;
+}
+
+.ol-dropdown-item.checked {
+    background: #eff6fc;
+    font-weight: 600;
+}
+
+.ol-dropdown-sep {
+    height: 1px;
+    background: #edebe9;
+    margin: 3px 0;
+}
 
 /* --- 4. HLAVNÍ PRACOVNÍ PLOCHA (4 SLOUPCE + LEVÁ LIŠTA) --- */
 .ol-workspace {
@@ -290,6 +645,7 @@
     gap: 4px;
     flex-shrink: 0;
 }
+
 .ol-appbar-btn {
     width: 34px;
     height: 34px;
@@ -301,8 +657,16 @@
     color: #484644;
     position: relative;
 }
-.ol-appbar-btn:hover { background-color: #e1dfdd; color: #0078d4; }
-.ol-appbar-btn.active { color: #0078d4; }
+
+.ol-appbar-btn:hover {
+    background-color: #e1dfdd;
+    color: #0078d4;
+}
+
+.ol-appbar-btn.active {
+    color: #0078d4;
+}
+
 .ol-appbar-btn.active::before {
     content: '';
     position: absolute;
@@ -312,11 +676,15 @@
     width: 2.5px;
     background-color: #0078d4;
 }
-.ol-appbar-btn svg { width: 17px; height: 17px; }
+
+.ol-appbar-btn svg {
+    width: 17px;
+    height: 17px;
+}
 
 /* 4B. Levý strom složek (Folder Pane) */
 .ol-folderpane {
-    width: 205px;
+    width: 210px;
     background-color: #f3f2f1;
     border-right: 1px solid #d2d0ce;
     display: flex;
@@ -325,8 +693,9 @@
     padding: 6px 0;
     flex-shrink: 0;
 }
+
 .ol-fsection-head {
-    padding: 5px 10px 3px;
+    padding: 5px 10px 3px 8px;
     font-weight: 600;
     color: #201f1e;
     font-size: 12px;
@@ -334,9 +703,17 @@
     align-items: center;
     gap: 5px;
     cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
+
+.ol-fsection-head:hover {
+    background: #e1dfdd;
+}
+
 .ol-fitem {
-    padding: 4px 12px 4px 24px;
+    padding: 4px 12px 4px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -344,22 +721,68 @@
     color: #201f1e;
     font-size: 12px;
     white-space: nowrap;
+    gap: 6px;
 }
-.ol-fitem.sub { padding-left: 34px; }
-.ol-fitem:hover { background-color: #e1dfdd; }
+
+.ol-fitem.sub {
+    padding-left: 22px;
+}
+
+.ol-fitem.child {
+    padding-left: 38px;
+    font-size: 11.5px;
+}
+
+.ol-fitem:hover {
+    background-color: #e1dfdd;
+}
+
 .ol-fitem.active {
     background-color: #c7e0f4;
     font-weight: 600;
 }
+
+.ol-fname {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ol-fchev {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    color: #605e5c;
+    cursor: pointer;
+    flex-shrink: 0;
+    font-size: 11px;
+}
+
+.ol-fchev:hover {
+    color: #0078d4;
+}
+
+.ol-fchev-spacer {
+    display: inline-block;
+    width: 14px;
+    flex-shrink: 0;
+}
+
 .ol-fcount {
     color: #0078d4;
     font-weight: 700;
     font-size: 11.5px;
+    flex-shrink: 0;
 }
 
 /* 4C. Prostřední seznam zpráv (Message List) */
 .ol-msglist {
-    width: 320px;
+    width: 330px;
     background-color: #ffffff;
     border-right: 1px solid #d2d0ce;
     display: flex;
@@ -367,44 +790,131 @@
     flex-shrink: 0;
     overflow: hidden;
 }
+
 .ol-msglist-header {
     height: 36px;
-    padding: 0 14px;
+    padding: 0 10px 0 14px;
     border-bottom: 1px solid #edebe9;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 6px;
     flex-shrink: 0;
 }
+
 .ol-pivots {
     display: flex;
-    gap: 14px;
+    gap: 12px;
     height: 100%;
+    flex-shrink: 0;
 }
+
 .ol-pivot {
     height: 100%;
     display: flex;
     align-items: center;
     cursor: pointer;
     color: #605e5c;
-    font-size: 13px;
+    font-size: 12.5px;
     border-bottom: 2px solid transparent;
+    white-space: nowrap;
 }
+
 .ol-pivot.active {
     color: #0078d4;
     font-weight: 600;
     border-bottom-color: #0078d4;
 }
+
+.ol-msglist-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
 .ol-sort-label {
-    font-size: 11.5px;
+    font-size: 11px;
     color: #323130;
     cursor: pointer;
+    padding: 2px 5px;
+    border-radius: 2px;
+    white-space: nowrap;
+}
+
+.ol-sort-label:hover {
+    background: #f3f2f1;
+}
+
+.ol-list-filter-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    font-size: 11px;
+    color: #323130;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+}
+
+.ol-list-filter-btn:hover {
+    background: #f3f2f1;
+    border-color: #e1dfdd;
+}
+
+.ol-list-filter-btn.active {
+    background: #cde6f7;
+    border-color: #0078d4;
+    color: #004578;
+    font-weight: 600;
+}
+
+.ol-active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 10px;
+    background: #f3f9fd;
+    border-bottom: 1px solid #c7e0f4;
+    font-size: 11px;
+}
+
+.ol-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #deecf9;
+    color: #004578;
+    border-radius: 10px;
+    padding: 1px 7px;
+    font-weight: 600;
+}
+
+.ol-filter-chip button {
+    border: none;
+    background: transparent;
+    color: #004578;
+    cursor: pointer;
+    font-size: 11px;
+    padding: 0;
 }
 
 .ol-msglist-scroll {
     flex: 1;
     overflow-y: auto;
 }
+
+.ol-msglist-empty {
+    padding: 28px 18px;
+    text-align: center;
+    color: #605e5c;
+    font-size: 12px;
+}
+
 .ol-group-bar {
     background-color: #f3f2f1;
     padding: 4px 10px;
@@ -415,7 +925,13 @@
     display: flex;
     align-items: center;
     gap: 6px;
+    cursor: pointer;
 }
+
+.ol-group-bar:hover {
+    background-color: #edebe9;
+}
+
 .ol-msg-row {
     padding: 8px 12px 9px 14px;
     border-bottom: 1px solid #edebe9;
@@ -424,21 +940,47 @@
     background-color: #ffffff;
     border-left: 3.5px solid transparent;
 }
-.ol-msg-row:hover { background-color: #f3f2f1; }
-.ol-msg-row.unread { border-left-color: #0078d4; }
+
+.ol-msg-row:hover {
+    background-color: #f3f2f1;
+}
+
+.ol-msg-row.unread {
+    border-left-color: #0078d4;
+}
+
 .ol-msg-row.selected {
     background-color: #cde6f7;
     outline: 1px dotted #605e5c;
     outline-offset: -2px;
 }
+
 .ol-msg-top {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: center;
     font-size: 13px;
     color: #201f1e;
+    gap: 6px;
 }
-.ol-msg-row.unread .ol-msg-top { font-weight: 600; }
+
+.ol-msg-sender {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ol-msg-row.unread .ol-msg-top {
+    font-weight: 600;
+}
+
+.ol-msg-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
 .ol-msg-sub {
     font-size: 11.5px;
     color: #323130;
@@ -448,24 +990,72 @@
     align-items: center;
     gap: 6px;
 }
+
 .ol-msg-sub-text {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
 .ol-msg-row.unread .ol-msg-sub-text {
     color: #0078d4;
     font-weight: 600;
 }
+
 .ol-msg-time {
     font-size: 11px;
     color: #605e5c;
     flex-shrink: 0;
 }
+
 .ol-msg-row.unread .ol-msg-time {
     color: #0078d4;
     font-weight: 600;
 }
+
+.ol-msg-hover-acts {
+    display: none;
+    position: absolute;
+    top: 5px;
+    right: 6px;
+    background: inherit;
+    gap: 2px;
+    padding: 1px 2px;
+    border-radius: 3px;
+    z-index: 2;
+}
+
+.ol-msg-row:hover .ol-msg-hover-acts {
+    display: inline-flex;
+}
+
+.ol-msg-row:hover .ol-msg-badges {
+    visibility: hidden;
+}
+
+.ol-hover-act {
+    width: 22px;
+    height: 22px;
+    border: none;
+    background: transparent;
+    border-radius: 3px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #484644;
+    padding: 0;
+}
+
+.ol-hover-act:hover {
+    background: #e1dfdd;
+    color: #0078d4;
+}
+
+.ol-hover-act.danger:hover {
+    color: #a4262c;
+}
+
 .ol-cat-tag {
     display: inline-block;
     font-size: 10.5px;
@@ -477,44 +1067,52 @@
     background: #f9d9d9;
 }
 
-/* 4D. Podokno čtení (Reading Pane - Screen 01 & 12) */
+/* 4D. Podokno čtení (Reading Pane) */
 .ol-readpane {
     flex: 1;
     background-color: #ffffff;
     display: flex;
     flex-direction: column;
     overflow-y: auto;
+    min-width: 0;
 }
+
 .ol-read-empty {
     margin: auto;
     text-align: center;
     color: #605e5c;
     padding: 20px;
 }
+
 .ol-read-empty svg {
-    width: 48px;
-    height: 36px;
+    width: 52px;
+    height: 38px;
     stroke: #8a8886;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
+
 .ol-read-content {
     padding: 16px 22px;
 }
+
 .ol-read-subject {
     font-size: 17px;
     font-weight: 400;
     color: #201f1e;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
+    gap: 12px;
 }
+
 .ol-read-meta {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-bottom: 12px;
 }
+
 .ol-read-avatar {
     width: 40px;
     height: 40px;
@@ -528,11 +1126,14 @@
     justify-content: center;
     flex-shrink: 0;
 }
+
 .ol-read-actions {
     display: flex;
     gap: 4px;
     margin-left: auto;
+    flex-shrink: 0;
 }
+
 .ol-read-actbtn {
     width: 30px;
     height: 28px;
@@ -541,23 +1142,53 @@
     border-radius: 3px;
     cursor: pointer;
     color: #0078d4;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
 }
-.ol-read-actbtn:hover { background: #f3f2f1; }
+
+.ol-read-actbtn:hover {
+    background: #f3f2f1;
+    border-color: #0078d4;
+}
+
 .ol-infobar {
     background-color: #f3f2f1;
     border-left: 3px solid #0078d4;
     padding: 6px 10px;
     font-size: 11px;
     color: #323130;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
-/* 4E. Pravý postranní panel s kalendářem a agendou (To-Do Bar - Screen 01) */
+.ol-translate-links {
+    color: #0078d4;
+    font-size: 11.5px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.ol-translate-links button {
+    border: none;
+    background: transparent;
+    color: #0078d4;
+    cursor: pointer;
+    font-size: 11.5px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ol-translate-links button:hover {
+    text-decoration: underline;
+}
+
+/* 4E. Pravý postranní panel s kalendářem a agendou (To-Do Bar) */
 .ol-todopane {
-    width: 230px;
+    width: 228px;
     background-color: #ffffff;
     border-left: 1px solid #d2d0ce;
     display: flex;
@@ -566,38 +1197,67 @@
     overflow-y: auto;
     flex-shrink: 0;
 }
+
 .ol-minical-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
     padding: 4px 0;
 }
+
+.ol-minical-nav {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #323130;
+    padding: 1px 5px;
+    border-radius: 2px;
+    font-size: 13px;
+}
+
+.ol-minical-nav:hover {
+    background: #edebe9;
+}
+
 .ol-minical-table {
     width: 100%;
     border-collapse: collapse;
     text-align: center;
-    font-size: 11px;
+    font-size: 10.5px;
     margin-bottom: 12px;
 }
+
 .ol-minical-table th {
     color: #605e5c;
     font-weight: 400;
-    padding: 3px 0;
-    font-size: 10px;
+    padding: 2px 0;
+    font-size: 9.5px;
 }
+
 .ol-minical-table td {
-    padding: 3px 0;
+    padding: 2.5px 0;
     color: #201f1e;
 }
-.ol-minical-table td.muted { color: #a19f9d; }
-.ol-minical-table td.wknum { color: #a19f9d; font-size: 9.5px; text-align: left; }
+
+.ol-minical-table td.muted {
+    color: #a19f9d;
+}
+
+.ol-minical-table td.wknum {
+    color: #a19f9d;
+    font-size: 9px;
+    text-align: left;
+    padding-right: 3px;
+}
+
 .ol-minical-table td.today {
     background-color: #0078d4;
     color: #ffffff;
     font-weight: 700;
 }
+
 .ol-agenda-group {
     font-size: 11.5px;
     font-weight: 600;
@@ -606,34 +1266,41 @@
     border-top: 1px solid #edebe9;
     padding-top: 6px;
 }
+
 .ol-agenda-row {
     display: flex;
     gap: 8px;
-    padding: 4px 0;
+    padding: 3px 0;
     font-size: 11px;
     align-items: flex-start;
 }
+
 .ol-agenda-time {
     width: 44px;
     color: #605e5c;
     text-align: right;
     flex-shrink: 0;
-    font-size: 10.5px;
+    font-size: 10px;
 }
+
 .ol-agenda-card {
     flex: 1;
     border-left: 3px solid #0078d4;
     padding: 2px 6px;
     background: #ffffff;
+    line-height: 1.3;
 }
+
 .ol-agenda-card[data-ol-calendar-event],
-.ol-cal-block[data-ol-calendar-event] { cursor: pointer; }
-.ol-agenda-card[data-ol-calendar-event]:hover,
-.ol-cal-block[data-ol-calendar-event]:hover { filter: brightness(0.96); }
-.ol-agenda-card.yellow {
-    border-left-color: #fce100;
-    background-color: #fffef0;
+.ol-cal-block[data-ol-calendar-event] {
+    cursor: pointer;
 }
+
+.ol-agenda-card[data-ol-calendar-event]:hover,
+.ol-cal-block[data-ol-calendar-event]:hover {
+    filter: brightness(0.96);
+}
+
 .ol-agenda-card.yellow-solid {
     background-color: #f9e73c;
     border-left-color: #0078d4;
@@ -642,7 +1309,7 @@
 
 /* --- 5. SPODNÍ STAVOVÝ ŘÁDEK (STATUS BAR) --- */
 .ol-statusbar {
-    height: 23px;
+    height: 24px;
     background-color: #f3f2f1;
     border-top: 1px solid #d2d0ce;
     padding: 0 10px;
@@ -654,53 +1321,154 @@
     flex-shrink: 0;
 }
 
-/* --- 6. OBRAZOVKA KALENDÁŘE (Screen 02) --- */
+.ol-statusbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.ol-zoom-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.ol-zoom-ctrl input[type="range"] {
+    width: 72px;
+    height: 12px;
+    accent-color: #0078d4;
+    cursor: pointer;
+}
+
+/* --- 6. OBRAZOVKA KALENDÁŘE (112411.png) --- */
 .ol-calview {
     display: flex;
     flex: 1;
     overflow: hidden;
     background: #ffffff;
 }
+
 .ol-cal-sidebar {
-    width: 205px;
+    width: 210px;
     background: #f3f2f1;
     border-right: 1px solid #d2d0ce;
-    padding: 10px;
+    padding: 8px 10px;
     overflow-y: auto;
     flex-shrink: 0;
 }
+
+.ol-cal-chk {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    margin-top: 2px;
+    cursor: pointer;
+    font-size: 12px;
+    border-radius: 2px;
+}
+
+.ol-cal-chk:hover {
+    background: #e1dfdd;
+}
+
+.ol-cal-chk.primary {
+    background: #e8b3b9;
+    font-weight: 600;
+}
+
 .ol-cal-main {
     flex: 1;
     display: flex;
     flex-direction: column;
     overflow: hidden;
 }
+
 .ol-cal-top-nav {
     height: 42px;
-    padding: 0 16px;
+    padding: 0 14px;
     border-bottom: 1px solid #e1dfdd;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+    flex-shrink: 0;
 }
+
 .ol-cal-weekgrid {
     display: grid;
-    grid-template-columns: 46px repeat(7, 1fr);
+    grid-template-columns: 44px repeat(7, 1fr);
     flex: 1;
     overflow-y: auto;
 }
+
+.ol-cal-weekgrid.day-mode {
+    grid-template-columns: 44px 1fr;
+}
+
+.ol-cal-weekgrid.workweek-mode {
+    grid-template-columns: 44px repeat(5, 1fr);
+}
+
+.ol-cal-monthgrid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    flex: 1;
+    overflow-y: auto;
+    border-top: 1px solid #e1dfdd;
+}
+
+.ol-cal-monthhead {
+    padding: 6px 8px;
+    font-weight: 600;
+    font-size: 11.5px;
+    color: #323130;
+    border-right: 1px solid #e1dfdd;
+    border-bottom: 1px solid #e1dfdd;
+    background: #faf9f8;
+}
+
+.ol-cal-monthcell {
+    min-height: 78px;
+    border-right: 1px solid #e1dfdd;
+    border-bottom: 1px solid #e1dfdd;
+    padding: 4px 5px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.ol-cal-monthcell:hover {
+    background: #f3f9fd;
+}
+
+.ol-cal-monthcell.muted {
+    background: #faf9f8;
+    color: #a19f9d;
+}
+
+.ol-cal-monthcell.today {
+    background: #fdf2f3;
+    border-top: 2px solid #c50f1f;
+}
+
 .ol-cal-dayhead {
     border-left: 1px solid #e1dfdd;
     border-bottom: 1px solid #e1dfdd;
-    padding: 6px 8px;
+    padding: 5px 8px;
     background: #ffffff;
 }
+
 .ol-cal-dayhead.active-day {
     border-top: 3px solid #c50f1f;
     border-left: 1px solid #c50f1f;
     border-right: 1px solid #c50f1f;
 }
-.ol-cal-dayname { font-size: 12px; color: #323130; font-weight: 600; }
+
+.ol-cal-dayname {
+    font-size: 11.5px;
+    color: #323130;
+    font-weight: 600;
+}
+
 .ol-cal-daynum {
     font-size: 16px;
     font-weight: 400;
@@ -708,10 +1476,10 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 2px;
+    margin-top: 1px;
 }
+
 .ol-cal-allday-banner {
-    grid-column: 2 / 6;
     background: #e8b3b9;
     border-left: 3px solid #a4262c;
     color: #201f1e;
@@ -720,23 +1488,30 @@
     padding: 2px 8px;
     margin: 2px;
     text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
+
 .ol-cal-slot {
-    height: 44px;
+    height: 40px;
     border-left: 1px solid #e1dfdd;
     border-bottom: 1px solid #edebe9;
     position: relative;
     cursor: pointer;
     padding: 1px;
 }
+
 .ol-cal-slot.dotted {
     background-image: radial-gradient(#d2b4bc 1px, transparent 1px);
     background-size: 5px 5px;
 }
+
 .ol-cal-slot.active-col {
     border-left-color: #c50f1f;
     border-right: 1px solid #c50f1f;
 }
+
 .ol-cal-block {
     padding: 3px 6px;
     font-size: 10.5px;
@@ -745,103 +1520,150 @@
     overflow: hidden;
     border-radius: 2px;
 }
+
 .ol-cal-block.rose {
     background: #e8b3b9;
     border-left: 4px solid #a4262c;
     color: #201f1e;
 }
+
 .ol-cal-block.yellow {
     background: #f9e73c;
     border-left: 4px solid #0078d4;
     color: #201f1e;
 }
+
 .ol-cal-block.green {
     background: #9fd8b5;
     border-left: 4px solid #107c10;
     color: #201f1e;
 }
 
-/* --- 7. KONTEXTOVÉ MENU NA PRAVÉ TLAČÍTKO MYŠI (Screen 09, 10, 12, 15) --- */
+/* --- 7. KONTEXTOVÉ MENU NA PRAVÉ TLAČÍTKO MYŠI (114101, 114230, 114547, 115047) --- */
 .ol-ctx-popup {
     position: fixed;
     background: #ffffff;
     border: 1px solid #c8c6c4;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.22);
-    width: 235px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+    width: 242px;
     padding: 4px 0;
     z-index: 3000;
     font-size: 12px;
 }
+
 .ol-ctx-item {
-    padding: 5px 12px 5px 10px;
+    padding: 4.5px 12px 4.5px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     cursor: pointer;
     color: #201f1e;
     position: relative;
+    white-space: nowrap;
 }
-.ol-ctx-item:hover { background-color: #edebe9; }
+
+.ol-ctx-item:hover,
+.ol-ctx-item.is-open {
+    background-color: #edebe9;
+}
+
 .ol-ctx-item-left {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
+
 .ol-ctx-icon {
     width: 16px;
-    text-align: center;
-    font-size: 13px;
+    height: 16px;
     display: inline-flex;
+    align-items: center;
     justify-content: center;
+    flex-shrink: 0;
 }
-.ol-ctx-sep { height: 1px; background: #edebe9; margin: 3px 0; }
+
+.ol-ctx-sep {
+    height: 1px;
+    background: #edebe9;
+    margin: 3px 0;
+}
+
 .ol-ctx-sub {
+    display: none;
     position: absolute;
     left: 100%;
     top: -4px;
     background: #ffffff;
     border: 1px solid #c8c6c4;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.22);
-    width: 245px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+    width: 248px;
     padding: 4px 0;
     z-index: 3100;
 }
-.ol-cat-box {
-    width: 12px;
-    height: 12px;
-    border: 1px solid rgba(0,0,0,0.25);
-    display: inline-block;
+
+.ol-ctx-item.is-open > .ol-ctx-sub {
+    display: block;
 }
 
-/* --- 8. BACKSTAGE MENU "SOUBOR" (Screen 06, 13) --- */
+.ol-ctx-sub.flip-left {
+    left: auto;
+    right: 100%;
+}
+
+.ol-ctx-sub.flip-up {
+    top: auto;
+    bottom: -4px;
+}
+
+.ol-cat-box {
+    width: 13px;
+    height: 13px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* --- 8. BACKSTAGE MENU "SOUBOR" (112905, 114724) --- */
 .ol-backstage {
     position: absolute;
     inset: 0;
     background: #ffffff;
-    z-index: 900;
+    z-index: 1500;
     display: flex;
 }
+
 .ol-bs-sidebar {
-    width: 175px;
+    width: 185px;
     background: #f3f2f1;
     border-right: 1px solid #d2d0ce;
-    padding: 12px 0;
+    padding: 12px 0 8px;
     display: flex;
     flex-direction: column;
+    flex-shrink: 0;
 }
+
 .ol-bs-backbtn {
     width: 32px;
     height: 32px;
     border-radius: 50%;
     border: 1.5px solid #323130;
+    background: transparent;
     display: flex;
     align-items: center;
     justify-content: center;
     margin: 4px 0 14px 18px;
     cursor: pointer;
     font-size: 14px;
+    color: #323130;
 }
-.ol-bs-backbtn:hover { background: #e1dfdd; }
+
+.ol-bs-backbtn:hover {
+    background: #e1dfdd;
+}
+
 .ol-bs-navitem {
     padding: 9px 18px;
     font-size: 12.5px;
@@ -851,28 +1673,35 @@
     align-items: center;
     gap: 10px;
 }
-.ol-bs-navitem:hover { background: #e1dfdd; }
+
+.ol-bs-navitem:hover {
+    background: #e1dfdd;
+}
+
 .ol-bs-navitem.active {
     color: #0078d4;
     font-weight: 600;
     background: #ffffff;
     border-left: 3px solid #0078d4;
 }
+
 .ol-bs-main {
     flex: 1;
     padding: 24px 42px;
     overflow-y: auto;
     background: #fafafa;
 }
+
 .ol-bs-row {
     display: flex;
     align-items: flex-start;
     gap: 18px;
-    margin-bottom: 22px;
-    max-width: 680px;
+    margin-bottom: 20px;
+    max-width: 720px;
 }
+
 .ol-bs-squarebtn {
-    width: 108px;
+    width: 112px;
     height: 92px;
     background: #ffffff;
     border: 1px solid #c8c6c4;
@@ -888,10 +1717,34 @@
     color: #201f1e;
     flex-shrink: 0;
 }
+
 .ol-bs-squarebtn:hover {
     border-color: #0078d4;
     background: #f3f9fd;
 }
+
+.ol-bs-avatar-card {
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.ol-bs-avatar-photo {
+    width: 76px;
+    height: 90px;
+    border-radius: 3px;
+    border: 1px solid #c8c6c4;
+    background: linear-gradient(160deg, #0078d4, #004578);
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .ol-quota-bar {
     width: 240px;
     height: 18px;
@@ -900,13 +1753,14 @@
     margin: 6px 0 4px;
     overflow: hidden;
 }
+
 .ol-quota-fill {
     width: 14%;
     height: 100%;
     background: #0078d4;
 }
 
-/* --- 9. VYSKAKOVACÍ OKNA A DIALOGY (Screen 03–08, 11, 14, 16) --- */
+/* --- 9. VYSKAKOVACÍ OKNA A DIALOGY (112458–112749, 112950–114023, 114441, 114753, 115230) --- */
 .ol-modal-layer {
     position: absolute;
     inset: 0;
@@ -917,20 +1771,33 @@
     justify-content: center;
     padding: 10px;
 }
+
+.ol-saveas-layer {
+    z-index: 1700;
+}
+
 .ol-apps-menu {
     position: absolute;
-    top: 150px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 260px;
+    top: 152px;
+    right: 120px;
+    width: 256px;
     background: #ffffff;
     border: 1px solid #c8c6c4;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-    z-index: 1300;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    z-index: 1400;
     padding: 6px 0;
-    font-size: 13px;
+    font-size: 12.5px;
 }
-.ol-apps-menu-title { padding: 6px 14px; font-weight: 600; color: #605e5c; font-size: 12px; }
+
+.ol-apps-menu-title {
+    padding: 6px 14px;
+    font-weight: 600;
+    color: #605e5c;
+    font-size: 11.5px;
+    border-bottom: 1px solid #edebe9;
+    margin-bottom: 2px;
+}
+
 .ol-apps-item {
     display: flex;
     align-items: center;
@@ -941,34 +1808,52 @@
     border: none;
     text-align: left;
     cursor: pointer;
-    font-size: 13px;
+    font-size: 12.5px;
+    color: #201f1e;
 }
-.ol-apps-item:hover:not([disabled]) { background: #deecf9; }
-.ol-apps-item[disabled] { color: #a19f9d; cursor: default; }
+
+.ol-apps-item:hover:not([disabled]) {
+    background: #deecf9;
+}
+
+.ol-apps-item[disabled] {
+    color: #a19f9d;
+    cursor: default;
+}
+
 .ol-mytpl-panel {
     position: absolute;
-    top: 60px;
-    right: 0;
-    bottom: 0;
-    width: 300px;
+    top: 150px;
+    right: 10px;
+    bottom: 14px;
+    width: 296px;
     background: #ffffff;
-    border-left: 1px solid #c8c6c4;
-    box-shadow: -4px 0 12px rgba(0,0,0,0.15);
-    z-index: 1300;
+    border: 1px solid #c8c6c4;
+    box-shadow: -4px 0 14px rgba(0, 0, 0, 0.16);
+    z-index: 1350;
     display: flex;
     flex-direction: column;
-    font-size: 13px;
+    font-size: 12.5px;
 }
+
 .ol-mytpl-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 14px;
+    padding: 10px 14px;
     font-weight: 600;
-    font-size: 15px;
+    font-size: 14px;
     border-bottom: 1px solid #edebe9;
 }
-.ol-mytpl-close { cursor: pointer; color: #605e5c; }
+
+.ol-mytpl-close {
+    cursor: pointer;
+    color: #605e5c;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+}
+
 .ol-mytpl-new {
     margin: 10px 14px;
     padding: 6px 10px;
@@ -977,33 +1862,63 @@
     color: #0078d4;
     cursor: pointer;
     text-align: left;
+    font-weight: 600;
 }
-.ol-mytpl-list { overflow-y: auto; flex: 1; }
-.ol-mytpl-item { padding: 10px 14px; border-bottom: 1px solid #edebe9; cursor: pointer; }
-.ol-mytpl-item:hover { background: #f3f2f1; }
-.ol-mytpl-name { font-weight: 600; margin-bottom: 4px; }
-.ol-mytpl-preview { color: #605e5c; font-size: 12px; }
+
+.ol-mytpl-new:hover {
+    background: #eff6fc;
+}
+
+.ol-mytpl-list {
+    overflow-y: auto;
+    flex: 1;
+}
+
+.ol-mytpl-item {
+    padding: 10px 14px;
+    border-bottom: 1px solid #edebe9;
+    cursor: pointer;
+}
+
+.ol-mytpl-item:hover {
+    background: #eff6fc;
+}
+
+.ol-mytpl-name {
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #201f1e;
+}
+
+.ol-mytpl-preview {
+    color: #605e5c;
+    font-size: 11.5px;
+}
+
 .ol-win-frame {
     width: 98%;
     height: 96%;
     background: #ffffff;
     border: 1px solid #0078d4;
-    box-shadow: 0 12px 36px rgba(0,0,0,0.35);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    position: relative;
 }
+
 .ol-dialog-frame {
     width: 740px;
     max-width: 96%;
     max-height: 94%;
     background: #ffffff;
     border: 1px solid #605e5c;
-    box-shadow: 0 12px 36px rgba(0,0,0,0.35);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
     display: flex;
     flex-direction: column;
     overflow: hidden;
 }
+
 .ol-dialog-top {
     height: 32px;
     padding: 0 12px;
@@ -1013,7 +1928,10 @@
     border-bottom: 1px solid #edebe9;
     font-size: 12px;
     color: #201f1e;
+    background: #ffffff;
+    flex-shrink: 0;
 }
+
 .ol-send-tall {
     width: 54px;
     height: 74px;
@@ -1030,7 +1948,12 @@
     color: #201f1e;
     flex-shrink: 0;
 }
-.ol-send-tall:hover { background: #deecf9; border-color: #0078d4; }
+
+.ol-send-tall:hover {
+    background: #deecf9;
+    border-color: #0078d4;
+}
+
 .ol-field-line {
     display: flex;
     align-items: center;
@@ -1038,8 +1961,9 @@
     padding: 5px 0;
     border-bottom: 1px solid #e1dfdd;
 }
+
 .ol-pill-btn {
-    min-width: 118px;
+    min-width: 112px;
     padding: 4px 10px;
     background: #ffffff;
     border: 1px solid #8a8886;
@@ -1047,29 +1971,49 @@
     font-size: 11.5px;
     cursor: pointer;
     text-align: center;
+    color: #201f1e;
 }
-.ol-pill-btn:hover { background: #f3f2f1; }
 
-/* Pomocník pro plánování (Screen 05) */
+.ol-pill-btn:hover {
+    background: #f3f2f1;
+}
+
+.ol-pill-btn.primary {
+    background: #0078d4;
+    border-color: #0078d4;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.ol-pill-btn.primary:hover {
+    background: #106ebe;
+}
+
+/* Pomocník pro plánování (112705, 112749) */
 .ol-sched-grid {
     width: 100%;
     border-collapse: collapse;
     font-size: 11.5px;
     margin-top: 8px;
 }
-.ol-sched-grid th, .ol-sched-grid td {
+
+.ol-sched-grid th,
+.ol-sched-grid td {
     border: 1px solid #d2d0ce;
     padding: 6px 8px;
 }
+
 .ol-sched-bar-busy {
     background-color: #4b53bc;
     color: #ffffff;
     font-weight: 600;
     text-align: center;
 }
+
 .ol-sched-bar-tentative {
     background: repeating-linear-gradient(45deg, #e1dfdd, #e1dfdd 4px, #ffffff 4px, #ffffff 8px);
 }
+
 .ol-sched-slot-free {
     border-left: 2.5px solid #0078d4 !important;
     border-right: 2.5px solid #0078d4 !important;
@@ -1079,19 +2023,21 @@
     font-weight: 600;
     color: #005a9e;
 }
+
 .ol-sched-slot-free.selected {
     background-color: #cde6f7;
 }
 
-/* Panel Místnosti vpravo (Screen 04) */
+/* Panel Místnosti vpravo (112532.png) */
 .ol-rooms-panel {
-    width: 280px;
+    width: 288px;
     border-left: 1px solid #d2d0ce;
     background: #ffffff;
     padding: 12px;
     overflow-y: auto;
     flex-shrink: 0;
 }
+
 .ol-room-item {
     display: flex;
     align-items: flex-start;
@@ -1102,108 +2048,409 @@
     border: 1px solid transparent;
     margin-bottom: 4px;
 }
-.ol-room-item:hover, .ol-room-item.selected {
+
+.ol-room-item:hover,
+.ol-room-item.selected {
     background: #deecf9;
     border-color: #0078d4;
 }
-.ol-fname { display: flex; align-items: center; gap: 2px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.ol-fchev { display: inline-block; width: 14px; text-align: center; color: #605e5c; cursor: pointer; flex-shrink: 0; }
-.ol-fchev:hover { color: #0078d4; }
-.ol-fmail {
-    padding: 4px 12px 4px 40px;
-    cursor: pointer;
-    font-size: 11.5px;
-    color: #323130;
-    display: flex;
-    flex-direction: column;
-    border-left: 3px solid transparent;
-    white-space: nowrap;
-    overflow: hidden;
-}
-.ol-fmail:hover { background-color: #e1dfdd; }
-.ol-fmail.unread { font-weight: 700; }
-.ol-fmail.selected { background-color: #c7e0f4; border-left-color: #0078d4; }
-.ol-fmail-sub { color: #605e5c; font-weight: 400; overflow: hidden; text-overflow: ellipsis; }
 
-.ol-app-view { display: flex; flex: 1; min-height: 0; background: #fff; }
-.ol-app-side { width: 200px; border-right: 1px solid #edebe9; background: #faf9f8; padding: 12px 0; flex-shrink: 0; }
-.ol-app-side-title { padding: 6px 16px; font-size: 14px; font-weight: 600; color: #201f1e; }
-.ol-app-side-item { padding: 6px 16px 6px 20px; font-size: 13px; color: #323130; cursor: pointer; }
-.ol-app-side-item:hover { background: #edebe9; }
-.ol-app-side-item.active { background: #e1dfdd; font-weight: 600; border-left: 3px solid #0078d4; }
-.ol-app-main { flex: 1; padding: 20px 28px; overflow-y: auto; display: flex; flex-direction: column; min-width: 0; }
-.ol-app-title { font-size: 20px; font-weight: 600; color: #201f1e; margin-bottom: 14px; }
-.ol-app-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.ol-app-table th { text-align: left; font-weight: 600; color: #605e5c; border-bottom: 1px solid #edebe9; padding: 6px 8px; }
-.ol-app-table td { padding: 8px; border-bottom: 1px solid #f3f2f1; color: #201f1e; }
-.ol-app-table tr:hover td { background: #f3f2f1; }
-
-.ol-todo-add { display: flex; gap: 8px; margin-bottom: 14px; }
-.ol-todo-add input { flex: 1; padding: 6px 10px; border: 1px solid #8a8886; border-radius: 2px; font-size: 13px; }
-.ol-todo-add button { padding: 6px 14px; background: #0078d4; color: #fff; border: none; border-radius: 2px; cursor: pointer; font-size: 13px; }
-.ol-todo-item {
-    display: flex; align-items: center; gap: 10px; padding: 10px 12px;
-    border-bottom: 1px solid #edebe9; cursor: pointer; font-size: 14px; color: #201f1e;
-}
-.ol-todo-item:hover { background: #f3f2f1; }
-.ol-todo-item.done { color: #8a8886; text-decoration: line-through; }
-.ol-help-panel {
-    position: absolute; top: 0; right: 0; bottom: 0; width: 320px; z-index: 40;
-    background: #ffffff; border-left: 1px solid #c8c6c4; box-shadow: -4px 0 12px rgba(0,0,0,0.12);
-    display: flex; flex-direction: column; font-size: 13px; color: #201f1e;
-}
-.ol-help-header {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 10px 14px; font-weight: 600; font-size: 14px; border-bottom: 1px solid #edebe9;
-}
-.ol-help-close { border: none; background: transparent; cursor: pointer; font-size: 14px; color: #605e5c; }
-.ol-help-close:hover { color: #201f1e; }
-.ol-help-body { padding: 14px; overflow-y: auto; }
-.ol-help-label { font-size: 11px; text-transform: uppercase; color: #605e5c; margin: 10px 0 4px; letter-spacing: 0.3px; }
-.ol-help-topic { font-weight: 600; font-size: 14px; }
-.ol-help-text { line-height: 1.45; }
-.ol-help-hint { background: #fff4ce; border-left: 3px solid #ffb900; padding: 8px 10px; }
-.ol-help-hint-btn {
-    margin-top: 12px; padding: 6px 12px; border: 1px solid #0078d4; background: #ffffff;
-    color: #0078d4; border-radius: 2px; cursor: pointer; font-size: 13px;
-}
-.ol-help-hint-btn:hover { background: #eff6fc; }
-.ol-help-link { padding: 6px 0; color: #0078d4; cursor: pointer; border-bottom: 1px solid #edebe9; }
-.ol-help-link:hover { text-decoration: underline; }
-.ol-todo-check {
-    width: 18px; height: 18px; border: 2px solid #605e5c; border-radius: 50%;
-    display: inline-flex; align-items: center; justify-content: center; font-size: 11px; color: #fff; flex-shrink: 0;
-}
-.ol-todo-item.done .ol-todo-check { background: #0078d4; border-color: #0078d4; }
-
-.ol-cop-main { background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 60%); }
-.ol-cop-hello { text-align: center; margin: 20px 0 12px; }
-.ol-cop-logo { font-size: 40px; }
-.ol-cop-chat { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
-.ol-cop-msg { max-width: 70%; padding: 8px 12px; border-radius: 8px; font-size: 13px; line-height: 1.4; }
-.ol-cop-msg.user { align-self: flex-end; background: #deecf9; color: #201f1e; }
-.ol-cop-msg.bot { align-self: flex-start; background: #fff; border: 1px solid #edebe9; color: #201f1e; }
-.ol-cop-input { display: flex; gap: 8px; border: 1px solid #8a8886; border-radius: 20px; padding: 4px 6px 4px 14px; background: #fff; margin-top: auto; }
-.ol-cop-input input { flex: 1; border: none; outline: none; font-size: 13px; }
-.ol-cop-input button { border: none; background: #464eb8; color: #fff; border-radius: 50%; width: 28px; height: 28px; cursor: pointer; }
-
-.ol-tile-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
-.ol-tile {
-    border: 1px solid #edebe9; border-radius: 4px; padding: 18px 12px; text-align: center;
-    cursor: pointer; background: #fff; font-size: 13px; color: #201f1e;
-}
-.ol-tile:hover { background: #f3f2f1; border-color: #0078d4; }
-.ol-tile-ico { font-size: 28px; margin-bottom: 8px; }
-.ol-rbtn-ico { font-size: 18px; display: block; margin: 0 auto 2px; }
-
-
+.ol-room-circle {
+    width: 28px;
     height: 28px;
     border-radius: 50%;
     background: #0078d4;
-    color: white;
+    color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
     font-size: 13px;
+}
+
+/* Pomocné pohledy (To Do, Copilot, OneDrive, Lidé, Aplikace) */
+.ol-app-view {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    background: #fff;
+}
+
+.ol-app-side {
+    width: 205px;
+    border-right: 1px solid #edebe9;
+    background: #faf9f8;
+    padding: 12px 0;
+    flex-shrink: 0;
+}
+
+.ol-app-side-title {
+    padding: 6px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #201f1e;
+}
+
+.ol-app-side-item {
+    padding: 6px 16px 6px 20px;
+    font-size: 13px;
+    color: #323130;
+    cursor: pointer;
+}
+
+.ol-app-side-item:hover {
+    background: #edebe9;
+}
+
+.ol-app-side-item.active {
+    background: #e1dfdd;
+    font-weight: 600;
+    border-left: 3px solid #0078d4;
+}
+
+.ol-app-main {
+    flex: 1;
+    padding: 20px 28px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ol-app-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #201f1e;
+    margin-bottom: 14px;
+}
+
+.ol-app-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.ol-app-table th {
+    text-align: left;
+    font-weight: 600;
+    color: #605e5c;
+    border-bottom: 1px solid #edebe9;
+    padding: 6px 8px;
+}
+
+.ol-app-table td {
+    padding: 8px;
+    border-bottom: 1px solid #f3f2f1;
+    color: #201f1e;
+}
+
+.ol-app-table tr:hover td {
+    background: #f3f2f1;
+}
+
+.ol-todo-add {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.ol-todo-add input {
+    flex: 1;
+    padding: 6px 10px;
+    border: 1px solid #8a8886;
+    border-radius: 2px;
+    font-size: 13px;
+}
+
+.ol-todo-add button {
+    padding: 6px 14px;
+    background: #0078d4;
+    color: #fff;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.ol-todo-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #edebe9;
+    cursor: pointer;
+    font-size: 14px;
+    color: #201f1e;
+}
+
+.ol-todo-item:hover {
+    background: #f3f2f1;
+}
+
+.ol-todo-item.done {
+    color: #8a8886;
+    text-decoration: line-through;
+}
+
+.ol-todo-check {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #605e5c;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.ol-todo-item.done .ol-todo-check {
+    background: #0078d4;
+    border-color: #0078d4;
+}
+
+.ol-help-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 320px;
+    z-index: 1600;
+    background: #ffffff;
+    border-left: 1px solid #c8c6c4;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.14);
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    color: #201f1e;
+}
+
+.ol-help-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    font-weight: 600;
+    font-size: 14px;
+    border-bottom: 1px solid #edebe9;
+}
+
+.ol-help-close {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    color: #605e5c;
+}
+
+.ol-help-close:hover {
+    color: #201f1e;
+}
+
+.ol-help-body {
+    padding: 14px;
+    overflow-y: auto;
+}
+
+.ol-help-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #605e5c;
+    margin: 10px 0 4px;
+    letter-spacing: 0.3px;
+}
+
+.ol-help-topic {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.ol-help-text {
+    line-height: 1.45;
+}
+
+.ol-help-hint {
+    background: #fff4ce;
+    border-left: 3px solid #ffb900;
+    padding: 8px 10px;
+}
+
+.ol-help-hint-btn {
+    margin-top: 12px;
+    padding: 6px 12px;
+    border: 1px solid #0078d4;
+    background: #ffffff;
+    color: #0078d4;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.ol-help-hint-btn:hover {
+    background: #eff6fc;
+}
+
+.ol-help-link {
+    padding: 6px 0;
+    color: #0078d4;
+    cursor: pointer;
+    border-bottom: 1px solid #edebe9;
+}
+
+.ol-help-link:hover {
+    text-decoration: underline;
+}
+
+.ol-cop-main {
+    background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 60%);
+}
+
+.ol-cop-hello {
+    text-align: center;
+    margin: 20px 0 12px;
+}
+
+.ol-cop-chat {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 0;
+}
+
+.ol-cop-msg {
+    max-width: 70%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.ol-cop-msg.user {
+    align-self: flex-end;
+    background: #deecf9;
+    color: #201f1e;
+}
+
+.ol-cop-msg.bot {
+    align-self: flex-start;
+    background: #fff;
+    border: 1px solid #edebe9;
+    color: #201f1e;
+}
+
+.ol-cop-input {
+    display: flex;
+    gap: 8px;
+    border: 1px solid #8a8886;
+    border-radius: 20px;
+    padding: 4px 6px 4px 14px;
+    background: #fff;
+    margin-top: auto;
+}
+
+.ol-cop-input input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 13px;
+}
+
+.ol-cop-input button {
+    border: none;
+    background: #464eb8;
+    color: #fff;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+}
+
+.ol-tile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 14px;
+}
+
+.ol-tile {
+    border: 1px solid #edebe9;
+    border-radius: 4px;
+    padding: 18px 12px;
+    text-align: center;
+    cursor: pointer;
+    background: #fff;
+    font-size: 13px;
+    color: #201f1e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.ol-tile:hover {
+    background: #f3f2f1;
+    border-color: #0078d4;
+}
+
+/* Form / tab helpers */
+.ol-tab-strip {
+    display: flex;
+    border-bottom: 1px solid #c8c6c4;
+}
+
+.ol-tab-btn {
+    background: #edebe9;
+    border: 1px solid #c8c6c4;
+    border-bottom: none;
+    padding: 5px 12px;
+    color: #605e5c;
+    cursor: pointer;
+    font-size: 11.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ol-tab-btn.active {
+    background: #ffffff;
+    color: #201f1e;
+    font-weight: 600;
+    margin-bottom: -1px;
+    padding-bottom: 6px;
+}
+
+.ol-form-btn {
+    padding: 4px 10px;
+    border: 1px solid #8a8886;
+    background: #ffffff;
+    border-radius: 2px;
+    font-size: 11.5px;
+    cursor: pointer;
+    color: #201f1e;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.ol-form-btn:hover {
+    background: #f3f2f1;
+}
+
+.ol-ar-box {
+    background: #ffffff;
+    border: 1px solid #c8c6c4;
+    border-top: none;
+    padding: 6px;
+}
+
+.ol-ar-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 6px 5px;
+    border-bottom: 1px solid #edebe9;
+    color: #605e5c;
+    font-size: 11.5px;
 }
